@@ -203,7 +203,7 @@ $('fi').onchange=$('fo').onchange=add;
 try{document.documentElement.dataset.p=localStorage.p||'oceano';if(localStorage.l)document.documentElement.setAttribute('data-l','')}catch(e){}
 draw();
 try{const o=indexedDB.open('acervo',1);o.onupgradeneeded=()=>{o.result.createObjectStore('songs',{keyPath:'id'});o.result.createObjectStore('lists',{keyPath:'id'})};
-o.onsuccess=async()=>{db=o.result;S=await req(store('songs').getAll());P=await req(store('lists').getAll());for(const s of S){const name=s.key.slice(0,-String(s.f.size).length).replace(/\.[^.]+$/,''),x=name.split(' - ');if(!odd(name)&&[s.t,s.a,s.al,s.g].some(v=>v&&odd(v))){if(odd(s.t))s.t=x.slice(1).join(' - ')||name;if(odd(s.a))s.a=x[1]?x[0]:'Artista desconhecido';if(s.al&&odd(s.al))s.al='';if(s.g&&odd(s.g))s.g='';await save('songs',s)}}draw();for(const s of S)if(!s.cv&&s.cvv!=2){const m=await tags(s.f);s.cv=m.cv||'';s.g=s.g||m.g||'';s.cvv=2;await save('songs',s)}draw()}}catch(e){}
+o.onsuccess=async()=>{db=o.result;S=await req(store('songs').getAll());P=await req(store('lists').getAll());window.aqReady=1;for(const s of S){const name=s.key.slice(0,-String(s.f.size).length).replace(/\.[^.]+$/,''),x=name.split(' - ');if(!odd(name)&&[s.t,s.a,s.al,s.g].some(v=>v&&odd(v))){if(odd(s.t))s.t=x.slice(1).join(' - ')||name;if(odd(s.a))s.a=x[1]?x[0]:'Artista desconhecido';if(s.al&&odd(s.al))s.al='';if(s.g&&odd(s.g))s.g='';await save('songs',s)}}draw();for(const s of S)if(!s.cv&&s.cvv!=2){const m=await tags(s.f);s.cv=m.cv||'';s.g=s.g||m.g||'';s.cvv=2;await save('songs',s)}draw()}}catch(e){}
 </script>
 <div id="selbar" hidden></div><div id="toast" role="status" hidden></div>
 <script>
@@ -225,7 +225,7 @@ A.selAll=()=>{document.querySelectorAll('#v [data-a=play]').forEach(b=>SEL.add(+
 A.selAdd=()=>dlg('<h2 style="margin-top:0">Salvar em playlist</h2>'+field('sn','Nova playlist','')+opt('selMk','Criar e adicionar')+P.map(p=>opt('selTo',E(p.name),p.id)).join(''));
 A.selMk=()=>{const name=$('sn').value.trim();if(!name){$('sn').placeholder='Digite um nome';return $('sn').focus()}const p={id:Date.now(),name,ids:[]};P.push(p);finish(p)};
 A.selTo=id=>finish(P.find(p=>p.id==id));
-window.SB=window.SB||{url:'',key:''};
+window.SB=window.SB||{url:'https://mniotlzanpmqrhgjdmvq.supabase.co',key:'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im1uaW90bHphbnBtcXJoZ2pkbXZxIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTczMDIzMDgsImV4cCI6MjExMjg3ODMwOH0.d9LJo8AHYqI0FtG_uJgZqw9DfkMTo7nA4wYYdYc6mec'};
 const aqLS=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch(e){}return null};
 window.acct=()=>aqLS('aq_in')=='1'?'<h2>Conta</h2><div class="row"><button class="c" data-a="logout">Sair da conta</button></div>':SB.url?'<h2>Conta</h2><small>Entre para sincronizar suas músicas e playlists.</small><div class="row"><button class="b" data-a="logout">Entrar ou criar conta</button></div>':'';
 A.logout=async()=>{try{if(window.sb)await sb.auth.signOut()}catch(e){}aqLS('aq_in',null);location.reload()};
@@ -237,7 +237,7 @@ await new Promise(r=>setTimeout(r,Math.max(0,(first?3000:1400)-(Date.now()-t0)))
 if(!on||aqLS('aq_in'))return exit();
 it.classList.add('fm');
 $('lpl').onclick=()=>{pol=!pol;$('lpl').classList.toggle('on',pol)};$('ltm').onclick=()=>{$('ltx').hidden=!$('ltx').hidden};$('lgs').onclick=()=>{aqLS('aq_in','guest');exit()};
-const go=async up=>{if(busy)return;ms();if(!pol)return ms('Marque que você aceita os termos.');const em=$('lem').value.trim(),pw=$('lpw').value;if(!em||pw.length<6)return ms('Digite o e-mail e uma senha de 6+ caracteres.');if(!window.sb)return ms('Sem conexão com o servidor. Continue sem conta por enquanto.');busy=true;try{const r=up?await sb.auth.signUp({email:em,password:pw}):await sb.auth.signInWithPassword({email:em,password:pw});if(r.error)ms(tr(r.error.message));else if(up&&!r.data.session)ms('Conta criada! Confirme no seu e-mail e depois toque em Entrar.');else{aqLS('aq_in','1');exit();if(up)setTimeout(()=>A.editp&&A.editp(),800)}}catch(e){ms(tr(String(e)))}busy=false};
+const go=async up=>{if(busy)return;ms();if(!pol)return ms('Marque que você aceita os termos.');const em=$('lem').value.trim(),pw=$('lpw').value;if(!em||pw.length<6)return ms('Digite o e-mail e uma senha de 6+ caracteres.');if(!window.sb)return ms('Sem conexão com o servidor. Continue sem conta por enquanto.');busy=true;try{const r=up?await sb.auth.signUp({email:em,password:pw,options:{emailRedirectTo:location.origin+location.pathname}}):await sb.auth.signInWithPassword({email:em,password:pw});if(r.error)ms(tr(r.error.message));else if(up&&!r.data.session)ms('Conta criada! Confirme no seu e-mail e depois toque em Entrar.');else{aqLS('aq_in','1');exit();setTimeout(()=>window.aqSync&&aqSync(),1200);if(up)setTimeout(()=>A.editp&&A.editp(),800)}}catch(e){ms(tr(String(e)))}busy=false};
 $('lin').onclick=()=>go(false);$('lup').onclick=()=>go(true)})();
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();window.dp=e});
 A.inst=async()=>{const d=window.dp;if(!d)return toast('No Chrome: menu ⋮ > Instalar app');d.prompt();await d.userChoice;window.dp=null;draw()};
@@ -270,4 +270,100 @@ PF={...PF,...head.pf};savePF();if(head.p){document.documentElement.dataset.p=hea
 note(`Backup restaurado: ${n} músicas novas.`)}
 A.restore=()=>{const i=document.createElement('input');i.type='file';i.accept='.txt,text/plain';i.onchange=()=>readBackup(i.files[0]).catch(()=>note('Esse arquivo não é um backup válido do Audiqzi.'));i.click()};
 if(!window.claude&&location.protocol=='https:'&&'serviceWorker'in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{});navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}
-</script></body></html>
+</script>
+<script>
+/* Audiqzi: sincronização com Supabase (offline-first). Os dados locais (IndexedDB "acervo") continuam sendo a fonte principal. */
+(()=>{const MAX=15*1024*1024,LS=(k,v)=>aqLS(k,v),now=()=>Date.now(),wait=ms=>new Promise(r=>setTimeout(r,ms));
+let busy=false,again=false,tm,st='',uid=null,full=false;
+const raw=(n,o)=>req(store(n,'readwrite').put(o)),rawDel=(n,id)=>req(store(n,'readwrite').delete(id));
+const on=()=>LS('aq_in')=='1'&&navigator.onLine&&window.sb&&window.aqReady;
+const fr=e=>{const m=String(e&&(e.message||e.error||e.statusCode)||e);return /exceed|quota|insufficient|storage limit/i.test(m)?'O espaço da nuvem acabou. As músicas continuam neste aparelho.':/too large|413|maximum allowed size/i.test(m)?'Arquivo maior que 15 MB: fica só neste aparelho.':/network|fetch|Failed/i.test(m)?'Sem conexão. A nuvem sincroniza quando a internet voltar.':'Não foi possível sincronizar agora. Tentamos de novo depois.'};
+const say=t=>{st=t;if(tab=='Perfil')draw()};
+const id4=()=>crypto.randomUUID?crypto.randomUUID():'x'+now()+Math.random().toString(36).slice(2);
+const toBlob=d=>fetch(d).then(r=>r.blob()),toURL=b=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=no;r.readAsDataURL(b)});
+const hs=t=>t?t.length+':'+t.slice(-24):'';
+const ext=s=>((s.key||'').replace(/\d+$/,'').match(/\.([a-z0-9]{2,5})$/i)||[,'mp3'])[1].toLowerCase();
+const up=async(b,path,blob,type)=>{const r=await sb.storage.from(b).upload(path,blob,{upsert:true,contentType:type||blob.type||'application/octet-stream'});if(r.error)throw r.error};
+const dn=async(b,path)=>{const r=await sb.storage.from(b).download(path);if(r.error)throw r.error;return r.data};
+const dels=()=>{try{return JSON.parse(LS('aq_del')||'[]')}catch(e){return[]}},setDels=a=>LS('aq_del',JSON.stringify(a));
+
+/* marca mudanças locais para enviar depois */
+const _save=save,_drop=drop,_savePF=savePF;
+save=async(n,o)=>{if(o&&(n=='songs'||n=='lists'))o.u=now();await _save(n,o);kick()};
+drop=(n,id)=>{try{const r=store(n).get(id);r.onsuccess=()=>{const o=r.result;if(o&&o.cid&&o.cuid){setDels([...dels(),{t:n,cid:o.cid,uid:o.cuid}]);kick()}_drop(n,id)};r.onerror=()=>_drop(n,id)}catch(e){_drop(n,id)}};
+savePF=()=>{_savePF();LS('aq_pfu',String(now()));kick()};
+const _setp=A.setp,_theme=A.theme;A.setp=p=>{_setp(p);LS('aq_pfu',String(now()));kick()};A.theme=()=>{_theme();LS('aq_pfu',String(now()));kick()};
+
+function kick(d=4000){clearTimeout(tm);if(LS('aq_in')=='1')tm=setTimeout(sync,d)}
+
+async function profile(){const r=await sb.from('profiles').select('*').eq('id',uid).maybeSingle();if(r.error)throw r.error;const c=r.data,lu=+LS('aq_pfu')||0,ls=LS('aq_pfs_'+uid),cs=+LS('aq_pfc_'+uid)||0,cu=c?Date.parse(c.updated_at):0;
+const pull=async(fill)=>{const v={name:c.name,bio:c.bio,tt:c.tiktok,ig:c.instagram};for(const k in v)if(v[k]||!fill)PF[k]=v[k]||'';
+for(const[k,p]of[['photo',c.photo_path],['banner',c.banner_path]])if(p&&(!fill||!PF[k]))try{PF[k]=await toURL(await dn('images',p))}catch(e){}
+if(c.palette){document.documentElement.dataset.p=c.palette;try{localStorage.p=c.palette}catch(e){}}
+document.documentElement.toggleAttribute('data-l',!!c.light);try{localStorage.l=c.light?1:''}catch(e){}_savePF()};
+const push=async()=>{const o={id:uid,name:PF.name||null,bio:PF.bio||null,tiktok:PF.tt||null,instagram:PF.ig||null,palette:document.documentElement.dataset.p||'oceano',light:document.documentElement.hasAttribute('data-l')};
+for(const[k,col]of[['photo','photo_path'],['banner','banner_path']])if(PF[k]&&hs(PF[k])!=LS('aq_h'+k+'_'+uid)){const p=uid+'/'+k+'.jpg';await up('images',p,await toBlob(PF[k]),'image/jpeg');o[col]=p;LS('aq_h'+k+'_'+uid,hs(PF[k]))}else if(PF[k]&&c)o[col]=c[col];
+const w=await sb.from('profiles').upsert(o).select('updated_at').single();if(w.error)throw w.error;LS('aq_pfs_'+uid,String(lu));LS('aq_pfc_'+uid,String(Date.parse(w.data.updated_at)))};
+if(!c)return push();
+if(ls===null){await pull(true);return push()}
+if(lu>+ls)return push();if(cu>cs){await pull(false);for(const k of['photo','banner'])if(PF[k])LS('aq_h'+k+'_'+uid,hs(PF[k]));LS('aq_pfc_'+uid,String(cu))}}
+
+const row=(s,extra={})=>({song_key:s.key,title:s.t||'',artist:s.a||null,album:s.al||null,genre:s.g||null,folder:s.dir||null,duration:isFinite(s.d)?s.d:null,plays:s.plays|0,last_played:s.last||null,added:s.added||null,fav:!!s.fav,...extra});
+
+async function songs(){
+for(const d of dels())if(d.uid==uid&&d.t=='songs'){const r=await sb.from('songs').delete().eq('id',d.cid).select('audio_path,cover_path');if(r.error)throw r.error;const x=r.data&&r.data[0];if(x){if(x.audio_path)await sb.storage.from('audio').remove([x.audio_path]);if(x.cover_path)await sb.storage.from('images').remove([x.cover_path])}setDels(dels().filter(y=>y.cid!=d.cid))}
+const r=await sb.from('songs').select('*').eq('user_id',uid);if(r.error)throw r.error;const C=new Map(r.data.map(c=>[c.song_key,c])),byId=new Map(r.data.map(c=>[c.id,c]));let big=0,i=0,todo=S.filter(s=>!C.has(s.key)).length;
+/* removidas em outro aparelho */
+for(const s of[...S])if(s.cid&&s.cuid==uid&&!byId.has(s.cid)&&!C.has(s.key)&&cur()!=s){S=S.filter(x=>x!==s);await rawDel('songs',s.id)}
+for(const s of S){const c=C.get(s.key);if(s.cuid!=uid){s.cid=null;s.su=0;s.cs=0}const u0=s.u||0;
+try{if(!c){i++;say(`Enviando para a nuvem ${i} de ${todo}...`);const cid=id4(),o=row(s,{id:cid,mime:s.f&&s.f.type||null,size:s.f&&s.f.size||null});
+if(s.f&&s.f.size<=MAX&&!full){const p=`${uid}/${cid}.${ext(s)}`;try{await up('audio',p,s.f);o.audio_path=p}catch(e){if(/exceed|quota|insufficient|storage limit/i.test(String(e.message||e)))full=true;else throw e}}else if(s.f&&s.f.size>MAX)big++;
+if(s.cv){const p=`${uid}/covers/${cid}.jpg`;try{await up('images',p,await toBlob(s.cv),'image/jpeg');o.cover_path=p;s.cvh=hs(s.cv)}catch(e){}}
+const w=await sb.from('songs').insert(o).select('updated_at').single();if(w.error)throw w.error;Object.assign(s,{cid,cuid:uid,su:u0,cs:Date.parse(w.data.updated_at),big:o.audio_path?0:1});await raw('songs',s);continue}
+const cu=Date.parse(c.updated_at);s.cid=c.id;s.cuid=uid;
+if(!s.cs){s.fav=s.fav||c.fav;s.plays=Math.max(s.plays|0,c.plays|0);s.last=Math.max(s.last||0,c.last_played||0)||s.last;s.u=now();s.su=0}
+else if(cu>s.cs&&!(s.u>(s.su||0))){Object.assign(s,{t:c.title||s.t,a:c.artist||'',al:c.album||'',g:c.genre||'',fav:c.fav,plays:Math.max(s.plays|0,c.plays|0),last:c.last_played||s.last});if(c.cover_path&&c.cover_path!=s.cvp)try{s.cv=await toURL(await dn('images',c.cover_path));s.cvh=hs(s.cv);s.cvp=c.cover_path}catch(e){}s.cs=cu;await raw('songs',s);continue}
+const u1=s.u||0;if(u1>(s.su||0)){const o=row(s);if(!c.audio_path&&s.f&&s.f.size<=MAX&&!full){const p=`${uid}/${c.id}.${ext(s)}`;try{await up('audio',p,s.f);o.audio_path=p;o.mime=s.f.type||null;o.size=s.f.size}catch(e){if(/exceed|quota|insufficient|storage limit/i.test(String(e.message||e)))full=true}}
+if(s.cv&&hs(s.cv)!=s.cvh){const p=`${uid}/covers/${c.id}.jpg`;try{await up('images',p,await toBlob(s.cv),'image/jpeg');o.cover_path=p;s.cvh=hs(s.cv);s.cvp=p}catch(e){}}
+const w=await sb.from('songs').update(o).eq('id',c.id).select('updated_at').single();if(w.error)throw w.error;s.su=u1;s.cs=Date.parse(w.data.updated_at)}
+await raw('songs',s)}catch(e){if(/exceed|quota|insufficient|storage limit/i.test(String(e.message||e))){full=true;continue}throw e}}
+/* baixar músicas que estão só na nuvem */
+const have=new Set(S.map(s=>s.key)),miss=r.data.filter(c=>!have.has(c.song_key)&&c.audio_path&&!dels().some(d=>d.cid==c.id));let n=0;
+for(const c of miss){say(`Baixando da nuvem ${++n} de ${miss.length}...`);let f;try{f=await dn('audio',c.audio_path)}catch(e){continue}
+let cv='';if(c.cover_path)try{cv=await toURL(await dn('images',c.cover_path))}catch(e){}
+let id=now();while(get(id))id++;const cu=Date.parse(c.updated_at),s={id,key:c.song_key,f:c.mime?new Blob([f],{type:c.mime}):f,d:c.duration,t:c.title,a:c.artist||'Artista desconhecido',al:c.album||'',g:c.genre||'',cv,cvv:2,cvh:hs(cv),cvp:c.cover_path,dir:c.folder||'',added:c.added||id,plays:c.plays|0,last:c.last_played||undefined,fav:c.fav,cid:c.id,cuid:uid,cs:cu,u:1,su:1};
+try{await raw('songs',s)}catch(e){msg='Sem espaço no aparelho para baixar mais músicas da nuvem.';break}S.push(s);if(n%3==1)draw()}
+return{big}}
+
+async function lists(){
+for(const d of dels())if(d.uid==uid&&d.t=='lists'){const r=await sb.from('playlists').delete().eq('id',d.cid);if(r.error)throw r.error;setDels(dels().filter(y=>y.cid!=d.cid))}
+const r=await sb.from('playlists').select('*').eq('user_id',uid);if(r.error)throw r.error;const C=new Map(r.data.map(c=>[+c.local_id,c])),byId=new Set(r.data.map(c=>c.id));
+const keys=p=>[...new Set([...p.ids.map(get).filter(Boolean).map(s=>s.key),...(p.xk||[])])],apply=(p,ks)=>{const ids=[],xk=[];for(const k of ks){const s=S.find(s=>s.key==k);s?ids.push(s.id):xk.push(k)}p.ids=ids;p.xk=xk};
+for(const p of[...P])if(p.cid&&p.cuid==uid&&!byId.has(p.cid)&&pl!=p.id){P=P.filter(x=>x!==p);await rawDel('lists',p.id)}
+for(const p of P){const c=C.get(+p.id);if(p.cuid!=uid){p.cid=null;p.su=0;p.cs=0}
+if(c&&!p.cs){apply(p,[...new Set([...keys(p),...c.song_keys])]);p.u=now();p.su=0}
+else if(c&&Date.parse(c.updated_at)>p.cs&&!((p.u||0)>(p.su||0))){p.name=c.name;apply(p,c.song_keys);p.cid=c.id;p.cuid=uid;p.cs=Date.parse(c.updated_at);await raw('lists',p);continue}
+else apply(p,keys(p));
+const u0=p.u||0;if(!c||u0>(p.su||0)){const w=await sb.from('playlists').upsert({local_id:p.id,name:p.name,song_keys:keys(p),user_id:uid},{onConflict:'user_id,local_id'}).select('id,updated_at').single();if(w.error)throw w.error;p.cid=w.data.id;p.cuid=uid;p.su=u0;p.cs=Date.parse(w.data.updated_at)}
+await raw('lists',p)}
+for(const c of r.data)if(!P.some(p=>p.id==+c.local_id)&&!dels().some(d=>d.cid==c.id)){const cu=Date.parse(c.updated_at),p={id:+c.local_id,name:c.name,ids:[],cid:c.id,cuid:uid,cs:cu,u:1,su:1};apply(p,c.song_keys);P.push(p);await raw('lists',p)}}
+
+async function sync(){if(busy){again=true;return}if(!on())return;busy=true;full=false;
+try{const{data}=await sb.auth.getSession();uid=data&&data.session&&data.session.user.id;if(!uid){busy=false;return}
+say('Sincronizando...');await profile();const{big}=await songs();await lists();
+st=full?'O espaço da nuvem acabou. As músicas novas ficam só neste aparelho.':big?`Sincronizado. ${big} ${big>1?'músicas maiores':'música maior'} que 15 MB ${big>1?'ficaram':'ficou'} só neste aparelho.`:'Tudo sincronizado.';LS('aq_last',String(now()))}
+catch(e){st=fr(e)}busy=false;draw();if(again){again=false;kick(1500)}}
+window.aqSync=sync;
+
+/* seção Conta no Perfil */
+const ago=()=>{const t=+LS('aq_last');if(!t)return'';const m=Math.round((now()-t)/6e4);return m<1?'agora':m<60?`há ${m} min`:`há ${Math.round(m/60)} h`};
+window.acct=()=>LS('aq_in')=='1'?`<h2>Conta</h2><small>${E(st||(navigator.onLine?(ago()?'Última sincronização '+ago()+'.':'Suas músicas e playlists vão para a nuvem.'):'Sem internet: tudo funciona aqui e sincroniza quando voltar.'))}</small><div class="row"><button class="b" data-a="syncnow">Sincronizar agora</button><button class="c" data-a="logout">Sair da conta</button></div>`:SB.url?'<h2>Conta</h2><small>Entre para sincronizar suas músicas e playlists.</small><div class="row"><button class="b" data-a="logout">Entrar ou criar conta</button></div>':'';
+A.syncnow=()=>{if(!navigator.onLine){st='Sem internet agora. Tente quando conectar.';return draw()}if(!window.sb){st='Conectando ao servidor...';draw();return loadSb().then(sync)}sync()};
+const loadSb=()=>window.sb?Promise.resolve():new Promise(r=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js';s.onload=()=>{try{window.sb=window.sb||supabase.createClient(SB.url,SB.key)}catch(e){}r()};s.onerror=r;document.head.appendChild(s)});
+addEventListener('online',()=>{if(LS('aq_in')=='1')loadSb().then(()=>kick(1500))});
+addEventListener('offline',()=>{st='';if(tab=='Perfil')draw()});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState=='visible')kick(2000)});
+(async()=>{for(let i=0;i<40;i++){if(LS('aq_in')=='1'&&window.sb&&window.aqReady)return sync();if(LS('aq_in')=='guest')return;await wait(500)}if(LS('aq_in')=='1'&&navigator.onLine)loadSb().then(()=>kick(500))})();
+})();
+</script>
+</body></html>

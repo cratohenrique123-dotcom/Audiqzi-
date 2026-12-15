@@ -16,7 +16,7 @@ Abas: Início, Buscar, Biblioteca, Perfil.
 Perfil organizado: @ do TikTok/Instagram (toque copia), estatísticas. Capas e dados de MP3 (ID3 v2.2 a v2.4), M4A e FLAC; capa da pasta (cover/folder.jpg); reimportar a pasta corrige capas faltando. Menu da música: Baixar música (salva o arquivo no celular).
 
 ## Pendente
-Publicar em endereço próprio, Supabase (login, sincronização), comunidade por estilo,
+Publicar em endereço próprio, comunidade por estilo,
 compartilhamento, moderação, busca online, letras, downloads autorizados,
 editar/reordenar playlists, app Android (segundo plano confiável,
 ler as músicas do celular; sugestão: React Native/Expo).
@@ -32,3 +32,9 @@ PWA: manifest.webmanifest, sw.js (cache, network-first) e ícones na raiz do rep
 Planejado: tela de entrada (logo + nome), login após 3s, aceitar políticas, músicas enviadas por usuários no banco (Supabase) aparecendo para outros.
 
 Entrada: tela de abertura animada (3s na 1ª vez, 1,4s depois) e login por e-mail (Supabase) com aceite de termos e 'Continuar sem conta'. Config em window.SB={url,key} no topo do script 2 (vazio = sem login). Cliente fica em window.sb. Flags localStorage: aq_seen, aq_in ('1' logado, 'guest'). Falta ligar a sincronização (perfil, playlists, favoritas, músicas) às tabelas do Supabase.
+
+Supabase (projeto mniotlzanpmqrhgjdmvq, São Paulo): window.SB preenchido com a chave anon pública (nunca service_role).
+Tabelas: profiles (id = usuário), songs (song_key = nome do arquivo + tamanho, dados da música, audio_path, cover_path), playlists (local_id, song_keys em ordem). RLS: cada usuário só vê o que é dele.
+Storage privado: bucket audio (músicas) e images (fotos, banner, capas), pasta = id do usuário, limite 15 MB por arquivo.
+Sincronização (3º script do index.html, window.aqSync): offline-first, o IndexedDB continua sendo a fonte principal. Roda ao entrar, ao abrir o app, ao voltar a internet e 4s após cada mudança. Envia o que mudou aqui, baixa o que é novo na nuvem (músicas ficam salvas no aparelho para tocar offline), apaga em todos os aparelhos o que foi removido. Status e botão Sincronizar agora em Perfil > Conta. Músicas acima de 15 MB ou sem espaço na nuvem ficam só no aparelho.
+Campos internos nas músicas/playlists: cid (id na nuvem), cuid (dono), u (mudou aqui), su (última versão enviada), cs (versão da nuvem já vista). Fila de exclusões em localStorage aq_del.
