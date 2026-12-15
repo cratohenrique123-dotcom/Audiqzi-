@@ -43,3 +43,17 @@ Arquivos necessários: `sw.js`, `manifest.webmanifest`, `icon.png`.
 - Nunca extrair áudio de serviços protegidos.
 - Nunca colocar a chave `service_role` no app.
 - Atualizar este arquivo.
+
+
+## Atualização de implementação — 15/12/2026
+- Branch de teste: `audiqzi/profile-logo-sharing` (não mesclada na `main`).
+- `index.html`: perfil local separado por ID de conta (`aq_pf_<uid>`); alternância de usuário carrega o perfil correspondente, evitando reutilizar nome/foto/bio entre contas no mesmo navegador.
+- Logo atualizada: disco de vinil giratório com sulcos, centro Oceano luminoso e equalizador animado, tanto na abertura quanto no cabeçalho.
+- Não foi alterada a política atual de músicas: ainda são privadas por usuário na tabela `songs` e no bucket `audio`.
+
+## Pendências prioritárias
+1. Implementar biblioteca/catálogo de músicas compartilhadas entre usuários, com regras RLS e leitura de áudio no Storage; validar o modelo de publicação e atualizar os termos para deixar explícito o compartilhamento.
+2. Testar troca de duas contas no mesmo aparelho e confirmar que perfil, foto e bio ficam isolados.
+3. Testar sincronização e reprodução de músicas em um segundo aparelho/conta.
+4. Revisar a seção “Mais opções” do Perfil, backup/restauração e mensagens de estado.
+5. Revisar exclusão de conta/dados, limites de upload, segurança das policies e experiência offline.
