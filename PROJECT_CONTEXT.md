@@ -57,3 +57,12 @@ Arquivos necessários: `sw.js`, `manifest.webmanifest`, `icon.png`.
 3. Testar sincronização e reprodução de músicas em um segundo aparelho/conta.
 4. Revisar a seção “Mais opções” do Perfil, backup/restauração e mensagens de estado.
 5. Revisar exclusão de conta/dados, limites de upload, segurança das policies e experiência offline.
+
+
+## Compartilhamento global de músicas — implementação em branch de teste
+- Regra de produto: importar/adicionar música = somente local; não enviar automaticamente o áudio à nuvem. Publicar para todos = ação explícita do usuário; envia o áudio para o bucket público `public-audio` (limite de 15 MB) e registra metadados em `public_songs`.
+- `index.html`: menu da faixa ganhou “Publicar para todos”; nova aba Comunidade lista faixas públicas e permite tocar, baixando/cacheando a faixa no aparelho para reprodução local. A sincronização privada deixou de enviar automaticamente arquivos de áudio e capas de faixas locais; mantém os metadados da biblioteca privada.
+- Migração SQL criada em `supabase/migrations/202612150001_public_music_catalog.sql`: tabela `public_songs`, RLS para leitura pública e escrita/remoção pelo dono, bucket público `public-audio` e políticas de Storage por pasta de usuário.
+- IMPORTANTE: a migração SQL ainda precisa ser executada no projeto Supabase conectado ao Audiqzi. Até isso ocorrer, a aba Comunidade/publicação não funcionará. Não aplicar em produção sem revisar políticas e testar.
+- Limite atual: 15 MB por áudio publicado. Publicação de áudio protegido por direitos autorais sem autorização é proibida; o usuário deve publicar somente material próprio ou autorizado.
+- Estado: branch `audiqzi/profile-logo-sharing`; não mesclada na `main`. Testar upload, listagem pública, reprodução em outro aparelho/conta, exclusão/remoção e sincronização privada antes de publicar.
