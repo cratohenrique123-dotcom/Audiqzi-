@@ -66,3 +66,7 @@ Arquivos necessários: `sw.js`, `manifest.webmanifest`, `icon.png`.
 - IMPORTANTE: a migração SQL ainda precisa ser executada no projeto Supabase conectado ao Audiqzi. Até isso ocorrer, a aba Comunidade/publicação não funcionará. Não aplicar em produção sem revisar políticas e testar.
 - Limite atual: 15 MB por áudio publicado. Publicação de áudio protegido por direitos autorais sem autorização é proibida; o usuário deve publicar somente material próprio ou autorizado.
 - Estado: branch `audiqzi/profile-logo-sharing`; não mesclada na `main`. Testar upload, listagem pública, reprodução em outro aparelho/conta, exclusão/remoção e sincronização privada antes de publicar.
+
+
+## Ajuste de navegação — 15/12/2026
+A aba Comunidade foi removida conforme decisão do produto. O catálogo de músicas publicadas fica dentro da aba Buscar, na seção “Músicas publicadas”. A publicação voluntária continua no menu de cada faixa; não confundir o catálogo musical com a futura área Comunidade, que será um recurso separado.
