@@ -17,7 +17,7 @@ Perfil organizado: @ do TikTok/Instagram (toque copia), estatísticas. Capas e d
 
 ## Pendente
 Publicar em endereço próprio, comunidade por estilo,
-compartilhamento, moderação, busca online, letras, downloads autorizados,
+moderação/denúncia de músicas publicadas, busca online, letras, downloads autorizados,
 editar/reordenar playlists, app Android (segundo plano confiável,
 ler as músicas do celular; sugestão: React Native/Expo).
 
@@ -39,23 +39,16 @@ Storage privado: bucket audio (músicas) e images (fotos, banner, capas), pasta 
 Sincronização (3º script do index.html, window.aqSync): offline-first, o IndexedDB continua sendo a fonte principal. Roda ao entrar, ao abrir o app, ao voltar a internet e 4s após cada mudança. Envia o que mudou aqui, baixa o que é novo na nuvem (músicas ficam salvas no aparelho para tocar offline), apaga em todos os aparelhos o que foi removido. Status e botão Sincronizar agora em Perfil > Conta. Músicas acima de 15 MB ou sem espaço na nuvem ficam só no aparelho.
 Campos internos nas músicas/playlists: cid (id na nuvem), cuid (dono), u (mudou aqui), su (última versão enviada), cs (versão da nuvem já vista). Fila de exclusões em localStorage aq_del.
 
-
-## Atualização em 15/12/2026 — branch de teste `audiqzi/profile-logo-sharing`
-Perfil local agora é separado por ID de usuário (`aq_pf_<uid>`), em vez de usar um único perfil compartilhado no navegador. A sincronização ativa o perfil correspondente à conta antes de buscar/enviar dados. A logo de abertura e do cabeçalho foi redesenhada em CSS com disco de vinil giratório, sulcos, brilho Oceano e equalizador animado. Essas alterações estão apenas na branch de teste, não na `main`.
-
-## Ainda pendente / decisão de compartilhamento
-A sincronização de músicas atual continua privada por conta (`songs.user_id = uid`) e o bucket `audio` é privado. Para uma biblioteca visível a todos os usuários será necessário implementar catálogo compartilhado e leitura segura dos arquivos de áudio, revisar RLS/policies do Supabase e atualizar os termos/aviso de importação. Não publicar automaticamente a biblioteca privada sem aviso claro ao usuário. O comportamento final solicitado é que músicas estejam visíveis a outros usuários; validar o modelo de publicação antes de ativar no banco.
-Perfil ainda precisa de revisão visual da seção “Mais opções” e teste real de troca de contas no mesmo aparelho e de sincronização/reprodução em outro aparelho.
-
-
-## Compartilhamento global de músicas — implementação em branch de teste
-- Regra de produto: importar/adicionar música = somente local; não enviar automaticamente o áudio à nuvem. Publicar para todos = ação explícita do usuário; envia o áudio para o bucket público `public-audio` (limite de 15 MB) e registra metadados em `public_songs`.
-- `index.html`: menu da faixa ganhou “Publicar para todos”; nova aba Comunidade lista faixas públicas e permite tocar, baixando/cacheando a faixa no aparelho para reprodução local. A sincronização privada deixou de enviar automaticamente arquivos de áudio e capas de faixas locais; mantém os metadados da biblioteca privada.
-- Migração SQL criada em `supabase/migrations/202612150001_public_music_catalog.sql`: tabela `public_songs`, RLS para leitura pública e escrita/remoção pelo dono, bucket público `public-audio` e políticas de Storage por pasta de usuário.
-- IMPORTANTE: a migração SQL ainda precisa ser executada no projeto Supabase conectado ao Audiqzi. Até isso ocorrer, a aba Comunidade/publicação não funcionará. Não aplicar em produção sem revisar políticas e testar.
-- Limite atual: 15 MB por áudio publicado. Publicação de áudio protegido por direitos autorais sem autorização é proibida; o usuário deve publicar somente material próprio ou autorizado.
-- Estado: branch `audiqzi/profile-logo-sharing`; não mesclada na `main`. Testar upload, listagem pública, reprodução em outro aparelho/conta, exclusão/remoção e sincronização privada antes de publicar.
-
-
-## Ajuste de navegação — 15/12/2026
-A aba Comunidade foi removida conforme decisão do produto. O catálogo de músicas publicadas fica dentro da aba Buscar, na seção “Músicas publicadas”. A publicação voluntária continua no menu de cada faixa; não confundir o catálogo musical com a futura área Comunidade, que será um recurso separado.
+## Estado final — 15/12/2026 (branch `audiqzi/final`)
+- Músicas privadas: importar/adicionar = só no aparelho (IndexedDB). O áudio e a capa NÃO vão para a nuvem. A sincronização envia só dados (título, artista, favorita, reproduções) e playlists. Os 94 áudios antigos que já estavam no bucket privado `audio` foram mantidos e ainda baixam em aparelhos novos.
+- Publicar para todos: menu ⋮ da música > "Publicar para todos" (precisa de conta e internet, até 15 MB). Envia áudio e capa para o bucket público `public-audio` (pasta = id do usuário) e cria a linha em `public_songs`.
+- Tabela `public_songs` (migração `audiqzi_public_catalog`, arquivo supabase/migrations/20261215_public_music_catalog.sql): id, owner_id, song_key (mesma chave da música local), título, artista, álbum, gênero, duração, mime, tamanho, audio_path, cover_path. Única por (owner_id, song_key). RLS: qualquer pessoa lê; só o dono publica, edita e apaga. Storage: só o dono envia/apaga na própria pasta; ouvir é pelo link público.
+- Buscar: seção "Músicas publicadas" abaixo dos resultados locais. Carrega ao abrir a aba e filtra pelo que for digitado (título/artista/álbum). Toca por streaming sem gravar na biblioteca. Menu ⋮: Tocar em seguida, "Salvar na biblioteca" (baixa para ouvir offline, chave `pub:<id>`), "Despublicar" se for sua. Favoritar uma música publicada salva na biblioteca.
+- Despublicar: no menu da música local ou da lista publicada. Apaga a linha e os arquivos públicos; a cópia local continua. Quem já tinha salvo continua com a cópia.
+- Não existe aba Comunidade (será outra funcionalidade no futuro).
+- Perfis por conta: perfil local em `aq_pf_<id da conta>` ou `aq_pf_guest` (sem conta). Conta ativa em `aq_pf_owner`; horário de edição por conta em `aq_pfu_<id>`. Ao entrar numa conta pela primeira vez no aparelho, o perfil da nuvem vence. Sair da conta volta para o perfil sem conta. O perfil antigo (`pf`) é migrado uma vez (`aq_pfm`). A biblioteca de músicas do aparelho continua compartilhada entre contas no mesmo celular.
+- Logo: disco de vinil girando com equalizador (o equalizador fica em pé enquanto o disco gira). Os ícones PNG do app ainda são os antigos (três barras).
+- Perfil > Mais opções: Conta (status, Sincronizar agora, Sair / Entrar ou criar conta), Instalar (quando o Chrome oferece) e Backup.
+- Backup/restauração: o backup leva as músicas do aparelho, playlists e perfil. Restaurar não copia ids da nuvem (evita apagar o que foi restaurado) e o perfil só preenche campos vazios.
+- Login: mensagem clara para "muitas tentativas" (limite de e-mails do Supabase) e e-mail não confirmado.
+- Testado (navegador simulando 4 celulares, 2 contas de teste apagadas depois): publicar, ver e tocar em outro celular sem conta, salvar offline, busca, despublicar, troca de contas no mesmo celular, novo celular, backup/restauração, offline.
