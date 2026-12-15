@@ -38,3 +38,11 @@ Tabelas: profiles (id = usuário), songs (song_key = nome do arquivo + tamanho, 
 Storage privado: bucket audio (músicas) e images (fotos, banner, capas), pasta = id do usuário, limite 15 MB por arquivo.
 Sincronização (3º script do index.html, window.aqSync): offline-first, o IndexedDB continua sendo a fonte principal. Roda ao entrar, ao abrir o app, ao voltar a internet e 4s após cada mudança. Envia o que mudou aqui, baixa o que é novo na nuvem (músicas ficam salvas no aparelho para tocar offline), apaga em todos os aparelhos o que foi removido. Status e botão Sincronizar agora em Perfil > Conta. Músicas acima de 15 MB ou sem espaço na nuvem ficam só no aparelho.
 Campos internos nas músicas/playlists: cid (id na nuvem), cuid (dono), u (mudou aqui), su (última versão enviada), cs (versão da nuvem já vista). Fila de exclusões em localStorage aq_del.
+
+
+## Atualização em 15/12/2026 — branch de teste `audiqzi/profile-logo-sharing`
+Perfil local agora é separado por ID de usuário (`aq_pf_<uid>`), em vez de usar um único perfil compartilhado no navegador. A sincronização ativa o perfil correspondente à conta antes de buscar/enviar dados. A logo de abertura e do cabeçalho foi redesenhada em CSS com disco de vinil giratório, sulcos, brilho Oceano e equalizador animado. Essas alterações estão apenas na branch de teste, não na `main`.
+
+## Ainda pendente / decisão de compartilhamento
+A sincronização de músicas atual continua privada por conta (`songs.user_id = uid`) e o bucket `audio` é privado. Para uma biblioteca visível a todos os usuários será necessário implementar catálogo compartilhado e leitura segura dos arquivos de áudio, revisar RLS/policies do Supabase e atualizar os termos/aviso de importação. Não publicar automaticamente a biblioteca privada sem aviso claro ao usuário. O comportamento final solicitado é que músicas estejam visíveis a outros usuários; validar o modelo de publicação antes de ativar no banco.
+Perfil ainda precisa de revisão visual da seção “Mais opções” e teste real de troca de contas no mesmo aparelho e de sincronização/reprodução em outro aparelho.
