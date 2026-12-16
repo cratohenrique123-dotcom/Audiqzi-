@@ -22,12 +22,10 @@ O dono não é programador: implementar, testar e explicar em poucas palavras.
 
 ## Pendente
 - Publicar em endereço próprio.
-- Supabase (login e sincronização).
 - Comunidade por estilo.
-- Compartilhamento e moderação.
+- Moderação/denúncia das músicas publicadas.
 - Busca online, letras e downloads autorizados.
 - Editar/reordenar playlists.
-- Capas de M4A/FLAC.
 - App Android (segundo plano confiável e leitura das músicas do celular; sugestão: React Native/Expo).
 
 ## Backup
@@ -43,3 +41,22 @@ Arquivos necessários: `sw.js`, `manifest.webmanifest`, `icon.png`.
 - Nunca extrair áudio de serviços protegidos.
 - Nunca colocar a chave `service_role` no app.
 - Atualizar este arquivo.
+
+## Estado final — 15/12/2026 (branch `audiqzi/final`, juntada na `main` em 16/12)
+- Músicas privadas: importar/adicionar = só no aparelho (IndexedDB). O áudio e a capa NÃO vão para a nuvem. A sincronização envia só dados (título, artista, favorita, reproduções) e playlists. Os 94 áudios antigos que já estavam no bucket privado `audio` foram mantidos e ainda baixam em aparelhos novos.
+- Publicar para todos: menu ⋮ da música > "Publicar para todos" (precisa de conta e internet, até 15 MB). Envia áudio e capa para o bucket público `public-audio` (pasta = id do usuário) e cria a linha em `public_songs`.
+- Tabela `public_songs` (migração `audiqzi_public_catalog`, arquivo supabase/migrations/20261215_public_music_catalog.sql): id, owner_id, song_key (mesma chave da música local), título, artista, álbum, gênero, duração, mime, tamanho, audio_path, cover_path. Única por (owner_id, song_key). RLS: qualquer pessoa lê; só o dono publica, edita e apaga. Storage: só o dono envia/apaga na própria pasta; ouvir é pelo link público.
+- Buscar: seção "Músicas publicadas" abaixo dos resultados locais. Carrega ao abrir a aba e filtra pelo que for digitado (título/artista/álbum). Toca por streaming sem gravar na biblioteca. Menu ⋮: Tocar em seguida, "Salvar na biblioteca" (baixa para ouvir offline, chave `pub:<id>`), "Despublicar" se for sua. Favoritar uma música publicada salva na biblioteca.
+- Despublicar: no menu da música local ou da lista publicada. Apaga a linha e os arquivos públicos; a cópia local continua. Quem já tinha salvo continua com a cópia.
+- Não existe aba Comunidade (será outra funcionalidade no futuro).
+- Perfis por conta: perfil local em `aq_pf_<id da conta>` ou `aq_pf_guest` (sem conta). Conta ativa em `aq_pf_owner`; horário de edição por conta em `aq_pfu_<id>`. Ao entrar numa conta pela primeira vez no aparelho, o perfil da nuvem vence. Sair da conta volta para o perfil sem conta. O perfil antigo (`pf`) é migrado uma vez (`aq_pfm`). A biblioteca de músicas do aparelho continua compartilhada entre contas no mesmo celular.
+- Logo (16/12): círculo em degradê azul com 5 barrinhas brancas de equalizador que se mexem devagar (sem vinil, sem giro). Os ícones PNG do app foram refeitos com a mesma logo. Abertura: só logo + nome, sem frase.
+- Perfil (16/12, pedido do dono): sem "Mais opções" — tiradas as seções Conta, Instalar e Backup para não poluir. "Sair da conta" / "Entrar ou criar conta" fica dentro de Editar perfil. A sincronização é automática. Instalar: pelo menu do navegador.
+- Backup/restauração (o código continua no app, mas sem botão na tela desde 16/12): o backup leva as músicas do aparelho, playlists e perfil. Restaurar não copia ids da nuvem (evita apagar o que foi restaurado) e o perfil só preenche campos vazios.
+- Login: mensagem clara para "muitas tentativas" (limite de e-mails do Supabase) e e-mail não confirmado.
+- Testado (navegador simulando 4 celulares, 2 contas de teste apagadas depois): publicar, ver e tocar em outro celular sem conta, salvar offline, busca, despublicar, troca de contas no mesmo celular, novo celular, backup/restauração, offline.
+
+## Hospedagem
+- Site oficial: Vercel (https://audiqzi.vercel.app), publica sozinho a cada commit na `main` deste repositório. GitHub Pages também publica a `main`.
+- Supabase > Authentication > URL Configuration > Site URL deve ser https://audiqzi.vercel.app.
+- NÃO adicionar de volta Conta/Instalar/Backup no Perfil; não refazer a logo em vinil. Todas as mudanças vão para a `main` passando por uma branch.
