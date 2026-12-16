@@ -58,3 +58,4 @@ Campos internos nas músicas/playlists: cid (id na nuvem), cuid (dono), u (mudou
 - Site oficial: Vercel (https://audiqzi.vercel.app), publica sozinho a cada commit na `main` deste repositório. GitHub Pages também publica a `main`.
 - Supabase > Authentication > URL Configuration > Site URL deve ser https://audiqzi.vercel.app.
 - NÃO adicionar de volta Conta/Instalar/Backup no Perfil; não refazer a logo em vinil. Todas as mudanças vão para a `main` passando por uma branch.
+- (16/12) Botão voltar do Android: fecha menu > player > subpágina > volta ao Início; só sai do app estando no Início (handler popstate no fim do script). Player sem rolagem lateral (.sheet com overflow-x hidden, fundo .bg sem sobrar nas laterais).
