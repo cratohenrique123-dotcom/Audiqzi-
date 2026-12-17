@@ -47,8 +47,8 @@ Campos internos nas músicas/playlists: cid (id na nuvem), cuid (dono), u (mudou
 - Despublicar: no menu da música local ou da lista publicada. Apaga a linha e os arquivos públicos; a cópia local continua. Quem já tinha salvo continua com a cópia.
 - Não existe aba Comunidade (será outra funcionalidade no futuro).
 - Perfis por conta: perfil local em `aq_pf_<id da conta>` ou `aq_pf_guest` (sem conta). Conta ativa em `aq_pf_owner`; horário de edição por conta em `aq_pfu_<id>`. Ao entrar numa conta pela primeira vez no aparelho, o perfil da nuvem vence. Sair da conta volta para o perfil sem conta. O perfil antigo (`pf`) é migrado uma vez (`aq_pfm`). A biblioteca de músicas do aparelho continua compartilhada entre contas no mesmo celular.
-- Logo (16/12): círculo em degradê azul com 5 barrinhas brancas de equalizador que se mexem devagar (sem vinil, sem giro). Os ícones PNG do app foram refeitos com a mesma logo. Abertura: só logo + nome, sem frase.
-- Topo do app e nome (16/12, pedido do dono): no topo dentro do app ficam as 3 barrinhas na cor de destaque ao lado do nome Audiqzi (NÃO o círculo da logo). Na abertura, o nome Audiqzi usa o mesmo estilo do topo: branco passando para a cor de destaque (degradê no texto). Não trocar.
+- Logo (17/12, pedido do dono): SEM círculo. Logo = 5 barrinhas de equalizador em neon (branco passando para a cor de destaque, com brilho) acima do nome Audiqzi; um brilho prateado passa por cima da logo e do nome a cada ~3,6s, com um leve halo de luz atrás e um fio fino embaixo. Ícones PNG refeitos assim (fundo quase preto, barras neon). Abertura: só logo + nome, sem frase.
+- Topo do app e nome (16/12, pedido do dono): no topo dentro do app ficam as 3 barrinhas na cor de destaque ao lado do nome Audiqzi (as barrinhas têm o mesmo degradê do nome). Na abertura, o nome Audiqzi usa o mesmo estilo do topo: branco passando para a cor de destaque (degradê no texto). Não trocar.
 - Perfil (16/12, pedido do dono): sem "Mais opções" — tiradas as seções Conta, Instalar e Backup para não poluir. "Sair da conta" / "Entrar ou criar conta" fica dentro de Editar perfil. A sincronização é automática. Instalar: pelo menu do navegador.
 - Backup/restauração (o código continua no app, mas sem botão na tela desde 16/12): o backup leva as músicas do aparelho, playlists e perfil. Restaurar não copia ids da nuvem (evita apagar o que foi restaurado) e o perfil só preenche campos vazios.
 - Login: mensagem clara para "muitas tentativas" (limite de e-mails do Supabase) e e-mail não confirmado.
@@ -57,5 +57,5 @@ Campos internos nas músicas/playlists: cid (id na nuvem), cuid (dono), u (mudou
 ## Hospedagem
 - Site oficial: Vercel (https://audiqzi.vercel.app), publica sozinho a cada commit na `main` deste repositório. GitHub Pages também publica a `main`.
 - Supabase > Authentication > URL Configuration > Site URL deve ser https://audiqzi.vercel.app.
-- NÃO adicionar de volta Conta/Instalar/Backup no Perfil; não refazer a logo em vinil. Todas as mudanças vão para a `main` passando por uma branch.
+- NÃO adicionar de volta Conta/Instalar/Backup no Perfil; não refazer a logo em vinil nem voltar com o círculo. Todas as mudanças vão para a `main` passando por uma branch.
 - (16/12) Botão voltar do Android: fecha menu > player > subpágina > volta ao Início; só sai do app estando no Início (handler popstate no fim do script). Player sem rolagem lateral (.sheet com overflow-x hidden, fundo .bg sem sobrar nas laterais).
