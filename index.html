@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Audiqzi</title>
-<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#000000"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png">
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#000000"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="icon" href="audiqzi-icon-192.png"><link rel="apple-touch-icon" href="audiqzi-icon-180.png">
 <meta name="claude:search" content="Player de música offline para celular. Importe arquivos ou pastas, organize playlists e favoritas, use fila, modo aleatório e timer de suspensão. Visual escuro com capas em forma de disco.">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -289,7 +289,7 @@ A.logout=async()=>{try{if(window.sb)await sb.auth.signOut()}catch(e){}aqUse('gue
 const it=$('intro'),ms=t=>{$('lms').textContent=t||''},exit=()=>{it.classList.add('o');setTimeout(()=>it.remove(),700)},tr=m=>/Invalid login/i.test(m)?'E-mail ou senha incorretos.':/already/i.test(m)?'Esse e-mail já tem conta. Toque em Entrar.':/rate limit|429|too many|security purposes/i.test(m)?'Muitas tentativas seguidas. Espere alguns minutos e tente de novo.':/not confirmed/i.test(m)?'Confirme seu e-mail pelo link que enviamos e depois toque em Entrar.':/network|fetch/i.test(m)?'Sem conexão. Tente de novo.':'Não deu certo. Tente de novo.';let pol=false,busy=false;
 if(on)await new Promise(r=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js';s.onload=s.onerror=r;document.head.appendChild(s);setTimeout(r,4000)});
 try{if(on&&window.supabase)window.sb=supabase.createClient(SB.url,SB.key)}catch(e){}
-await new Promise(r=>setTimeout(r,Math.max(0,(first?3000:1400)-(Date.now()-t0))));aqLS('aq_seen','1');
+await new Promise(r=>setTimeout(r,Math.max(0,(first?3000:2600)-(Date.now()-t0))));aqLS('aq_seen','1');
 if(!on||aqLS('aq_in'))return exit();
 it.classList.add('fm');
 $('lpl').onclick=()=>{pol=!pol;$('lpl').classList.toggle('on',pol)};$('ltm').onclick=()=>{$('ltx').hidden=!$('ltx').hidden};$('lgs').onclick=()=>{aqLS('aq_in','guest');aqUse('guest');exit()};

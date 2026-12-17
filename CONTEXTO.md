@@ -21,7 +21,7 @@ moderação/denúncia de músicas publicadas, busca online, letras, downloads au
 editar/reordenar playlists, app Android (segundo plano confiável,
 ler as músicas do celular; sugestão: React Native/Expo).
 
-Backup: Perfil > Salvar/Restaurar (arquivo .txt, uma música por linha). Offline no endereço próprio: sw.js, manifest.webmanifest, icon.png.
+Backup: Perfil > Salvar/Restaurar (arquivo .txt, uma música por linha). Offline no endereço próprio: sw.js, manifest.webmanifest, audiqzi-icon-*.png.
 
 ## Regras
 Manter o visual aprovado (preto, Oceano como padrão). Não apagar funções. Todo botão funciona.
@@ -59,3 +59,11 @@ Campos internos nas músicas/playlists: cid (id na nuvem), cuid (dono), u (mudou
 - Supabase > Authentication > URL Configuration > Site URL deve ser https://audiqzi.vercel.app.
 - NÃO adicionar de volta Conta/Instalar/Backup no Perfil; não refazer a logo em vinil nem voltar com o círculo. Todas as mudanças vão para a `main` passando por uma branch.
 - (16/12) Botão voltar do Android: fecha menu > player > subpágina > volta ao Início; só sai do app estando no Início (handler popstate no fim do script). Player sem rolagem lateral (.sheet com overflow-x hidden, fundo .bg sem sobrar nas laterais).
+
+## Ícone do app e abertura — 17/12/2026 (pedido do dono)
+- Ícone do celular = a logo nova (5 barrinhas neon sem círculo). Os arquivos agora se chamam `audiqzi-icon-192.png`, `audiqzi-icon-512.png`, `audiqzi-icon-180.png` (iPhone) e `audiqzi-icon-maskable-512.png`. Os antigos `icon-*.png` foram APAGADOS de propósito: nome novo força o Android a trocar o ícone e a tela de carregamento do app instalado. NÃO voltar a usar `icon-*.png` nem a logo antiga/círculo.
+- manifest.webmanifest, `<link rel="icon">`/`apple-touch-icon` no index.html e o cache do sw.js (versão `audiqzi-v3`) apontam para esses nomes novos.
+- Abertura: 3 s na 1ª vez e 2,6 s nas próximas (antes 1,4 s), para dar tempo de ver a logo.
+
+## ATENÇÃO para quem juntar um index.html novo (Claude/ChatGPT)
+Arquivos feitos fora deste repositório podem vir com a logo/abertura antiga e nomes antigos de ícone. Antes de substituir o index.html da `main`, manter destas versões: o bloco `#intro` (logo neon + brilho prateado, sem círculo, sem frase), as barrinhas ao lado do nome no topo, os links para `audiqzi-icon-*.png`, o tempo da abertura (3000/2600), o botão voltar do Android, o player sem sobra lateral, o Perfil limpo e o 3º script de sincronização. Juntar só as mudanças novas por cima, numa branch, e testar antes da `main`.
