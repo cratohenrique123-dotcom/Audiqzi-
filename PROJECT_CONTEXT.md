@@ -80,3 +80,5 @@ Arquivos necessários: `sw.js`, `manifest.webmanifest`, `audiqzi-icon-192.png`, 
 - Embaixo do nome da música: `who(s)` mostra o @ de quem publicou (músicas públicas, salvas de Buscar com `s.ow`, e as suas que estão publicadas via MYPUB/`aq_myk_*`). Outras continuam com o artista.
 - Perfil: linha "seguidores · seguindo · curtidas" embaixo do nome (só logado); toque abre lista de seguidores e "Ver meu perfil público" (`A.myfol`).
 - Cache do service worker: audiqzi-v5.
+
+- Selo: `whoH(s)` põe o selo ao lado do @ nas músicas (públicas, salvas com `owv`, e as suas publicadas se `aq_vf_<conta>`=1, lido de public_profiles.verified). Perfil mostra o selo ao lado do nome. Cache v6.
