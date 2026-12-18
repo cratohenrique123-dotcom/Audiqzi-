@@ -67,3 +67,16 @@ Campos internos nas músicas/playlists: cid (id na nuvem), cuid (dono), u (mudou
 
 ## ATENÇÃO para quem juntar um index.html novo (Claude/ChatGPT)
 Arquivos feitos fora deste repositório podem vir com a logo/abertura antiga e nomes antigos de ícone. Antes de substituir o index.html da `main`, manter destas versões: o bloco `#intro` (logo neon + brilho prateado, sem círculo, sem frase), as barrinhas ao lado do nome no topo, os links para `audiqzi-icon-*.png`, o tempo da abertura (3000/2600), o botão voltar do Android, o player sem sobra lateral, o Perfil limpo e o 3º script de sincronização. Juntar só as mudanças novas por cima, numa branch, e testar antes da `main`.
+
+## Social e admin — 18/12/2026 (código do Claude juntado e corrigido)
+- Juntado o index.html do Claude (avatares, curtidas, seguir, perfil público, @ embaixo da música, selo, painel admin) POR CIMA da versão da main. Mantidos: abertura neon sem círculo (bloco #intro .lk/.mk), ícones `audiqzi-icon-*.png`, abertura 3000/2600 ms, botão voltar, Perfil limpo, sincronização.
+- O SQL `20261217_social_admin.sql` do Claude NÃO foi rodado: ele não batia com o banco (as tabelas já existiam). Em vez dele foi aplicada a migração `audiqzi_admin_verified` (arquivo supabase/migrations/20261218_admin_verified.sql).
+- Banco real (usar ESTES nomes):
+  - `public_profiles`: id, username (único, regra ^[a-z0-9_.]{3,20}$), name, bio, photo, verified, updated_at. A foto pública fica em `photo` (NÃO existe avatar_url): `av:m`/`av:f` para os avatares prontos, ou link público do bucket `avatars` (pasta = id do usuário, arquivo avatar.jpg).
+  - `follows`: follower_id, followee_id (NÃO é following_id).
+  - `song_likes`: song_id, user_id. Curtir = mesmo coração.
+  - `admins` (user_id): ninguém lê direto. `is_admin(uid)` só responde true para a própria conta logada. Gatilho `lock_verified`: só admin muda o selo. Admin pode editar qualquer public_profiles, apagar qualquer public_songs e arquivos do `public-audio`.
+  - Admins: as duas contas do dono (caualost91 e cratohenrique123).
+- `profiles.photo_path` pode ser `av:m`/`av:f` (avatar pronto, não sobe arquivo).
+- @usuário: se a pessoa não escolher, é criado pelo nome (minúsculo, sem acento); se já existir, recebe um final com 4 letras do id.
+- Botão "Publicar todas as minhas músicas" (painel admin) existe, mas o dono foi avisado do risco de direitos autorais das músicas comerciais. Ninguém publicou em massa pelo banco.
