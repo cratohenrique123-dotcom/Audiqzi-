@@ -89,3 +89,8 @@ Arquivos feitos fora deste repositório podem vir com a logo/abertura antiga e n
 - Cache do service worker: audiqzi-v5.
 
 - Selo: `whoH(s)` põe o selo ao lado do @ nas músicas (públicas, salvas com `owv`, e as suas publicadas se `aq_vf_<conta>`=1, lido de public_profiles.verified). Perfil mostra o selo ao lado do nome. Cache v6.
+
+## Dados separados por conta (dez/2026)
+- Cada conta tem seu próprio banco local (IndexedDB). A biblioteca antiga ("acervo") fica com a conta verificada/principal; outras contas usam "acervo_<id>" e "Continuar sem conta" usa "acervo_guest". Ao entrar numa conta o app recarrega para abrir só os dados dela.
+- Conta nova: depois do login aparece "Bem-vindo ao Audiqzi" com as 2 fotos prontas (sem galeria), @ e nome. A galeria só aparece depois, no Perfil.
+- Selo verificado: sempre azul fixo (#1d9bf0), não muda com as cores do tema. 11px nas músicas, 22px no Perfil.
