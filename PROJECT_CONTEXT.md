@@ -73,3 +73,10 @@ Arquivos necessários: `sw.js`, `manifest.webmanifest`, `audiqzi-icon-192.png`, 
 - `profiles.photo_path` pode ser `av:m`/`av:f` (avatar pronto, não sobe arquivo).
 - @usuário: se a pessoa não escolher, é criado pelo nome (minúsculo, sem acento); se já existir, recebe um final com 4 letras do id.
 - Botão "Publicar todas as minhas músicas" (painel admin) existe, mas o dono foi avisado do risco de direitos autorais das músicas comerciais. Ninguém publicou em massa pelo banco.
+
+## Curtidas, seguidores e @ — 18/12/2026
+- Números extras pedidos pelo dono: `public_profiles.bonus_followers` (7000 no @japaqzi) e `public_songs.bonus_likes` (7k–20k nas 55 músicas dele). O app mostra real + extra. Só admin muda; música nova publicada por admin já ganha 7k–20k automático (gatilho `lock_bonus_likes`).
+- Coração único: favoritar música publicada = curtir; curtir em Buscar = favoritar e salvar na biblioteca; desfavoritar = descurtir.
+- Embaixo do nome da música: `who(s)` mostra o @ de quem publicou (músicas públicas, salvas de Buscar com `s.ow`, e as suas que estão publicadas via MYPUB/`aq_myk_*`). Outras continuam com o artista.
+- Perfil: linha "seguidores · seguindo · curtidas" embaixo do nome (só logado); toque abre lista de seguidores e "Ver meu perfil público" (`A.myfol`).
+- Cache do service worker: audiqzi-v5.
