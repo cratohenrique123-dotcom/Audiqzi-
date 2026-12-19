@@ -106,11 +106,11 @@ let gn='',GN=[];
 const cell=s=>`<button data-a="play" data-id="${s.id}">${disc(s)}<span class="tx"><b>${E(s.t)}</b><small>${whoH(s)}</small></span></button>`,ghost=(t,u)=>`<button data-a="files"><div class="d" style="--h:215">${I('note')}</div><span class="tx"><b>${t}</b><small>${u}</small></span></button>`;
 let PF={},PF_OWNER='guest';
 function fk(n){n=n|0;if(n<1000)return String(n);const v=n/1000;return(v<10?v.toFixed(1):Math.round(v)+'').replace('.0','').replace('.',',')+'k'}
-let MYK=null;function myk(){if(!MYK){try{MYK=new Set(JSON.parse(localStorage.getItem('aq_myk_'+PF_OWNER)||'[]'))}catch(e){MYK=new Set()}}return MYK}
+let MYK=null;const tnorm=t=>'t:'+String(t||'').toLowerCase().replace(/\(mp3[^)]*\)/g,'').replace(/[^a-z0-9à-ú]+/g,'');function mineS(s){if(!s||!PF.user)return false;const k=myk();return MYPUB.has(s.key)||k.has(s.key)||(!!s.t&&k.has(tnorm(s.t)))}function myKeep(){try{localStorage.setItem('aq_myk_'+PF_OWNER,JSON.stringify([...myk()]))}catch(e){}}function myk(){if(!MYK){try{MYK=new Set(JSON.parse(localStorage.getItem('aq_myk_'+PF_OWNER)||'[]'))}catch(e){MYK=new Set()}}return MYK}
 function myvf(){return aqLS('aq_in')=='1'&&localStorage.getItem('aq_vf_'+PF_OWNER)=='1'}
 const VB=()=>' <span class="vb">'+I('check')+'</span>';
-function whoH(s){const t=E(who(s));if(!s)return t;const v=s.pub?s.ownerVerified:s.ow?s.owv:(PF.user&&(MYPUB.has(s.key)||myk().has(s.key))&&myvf());return t+(v?VB():'')}
-function who(s){if(!s)return'';if(s.pub)return s.ownerName?'@'+s.ownerName:s.a;if(s.ow)return'@'+s.ow;if(PF.user&&(MYPUB.has(s.key)||myk().has(s.key)))return'@'+PF.user;return s.a}
+function whoH(s){const t=E(who(s));if(!s)return t;const v=s.pub?s.ownerVerified:s.ow?s.owv:(mineS(s)&&myvf());return t+(v?VB():'')}
+function who(s){if(!s)return'';if(s.pub)return s.ownerName?'@'+s.ownerName:s.a;if(s.ow)return'@'+s.ow;if(mineS(s))return'@'+PF.user;return s.a}
 async function likeSet(pid,on){try{if(!pid||!navigator.onLine||!window.sb)return;const u=await me();if(!u)return;const p=PUB.find(x=>x.pid==pid);if(p&&!!p.liked!=on){p.liked=on;p.likes=Math.max(0,(p.likes||0)+(on?1:-1))}
 if(on)await sb.from('song_likes').upsert({song_id:pid,user_id:u.id},{onConflict:'user_id,song_id',ignoreDuplicates:true});else await sb.from('song_likes').delete().eq('song_id',pid).eq('user_id',u.id);MYSTt=0}catch(e){}}
 const pidOf=s=>s?s.pub?s.pid:String(s.key||'').startsWith('pub:')?s.key.slice(4):(MYPUB.get(s.key)||{}).id:null;
@@ -246,7 +246,7 @@ if(r.error&&dup(r.error)&&!clean(PF.user))r=await put(base.slice(0,15)+'_'+tag);
 if(r.error)return dup(r.error)?'Esse nome de usuário já está em uso. Escolha outro.':'';if(!PF.user){PF.user=r.error?'':(await sb.from('public_profiles').select('username').eq('id',u.id).maybeSingle()).data?.username||'';if(PF.user)savePF()}}catch(e){}
 return''}
 async function checkAdmin(uid){if(!window.sb)return;try{const r=await sb.rpc('is_admin',{uid}),v=!!(r&&r.data&&!r.error);if(v!=!!window.aqIsAdmin){window.aqIsAdmin=v;if(typeof draw=='function')draw()}}catch(e){}}
-async function myPub(u){if(!u)return MYPUB=new Map();const r=await sb.from('public_songs').select('id,song_key,audio_path,cover_path').eq('owner_id',u.id);if(!r.error){MYPUB=new Map(r.data.map(x=>[x.song_key,x]));MYK=new Set(MYPUB.keys());try{localStorage.setItem('aq_myk_'+PF_OWNER,JSON.stringify([...MYK]))}catch(e){}}}
+async function myPub(u){if(!u)return MYPUB=new Map();const r=await sb.from('public_songs').select('id,song_key,title,audio_path,cover_path').eq('owner_id',u.id);if(!r.error){MYPUB=new Map(r.data.map(x=>[x.song_key,x]));MYK=new Set([...MYPUB.keys(),...r.data.filter(x=>x.title).map(x=>tnorm(x.title))]);myKeep()}}
 async function pubLoad(){const n=++PUBn;if(!navigator.onLine){PUBst=PUB.length?'Sem internet: mostrando a última lista carregada.':'Sem internet: as músicas publicadas aparecem quando você conectar.';return pubPaint()}
 if(!PUB.length)PUBst='Carregando músicas publicadas...',pubPaint();if(window.aqLoadSb)await aqLoadSb();if(!window.sb){PUBst='Servidor indisponível agora. Tente de novo mais tarde.';return pubPaint()}
 const t=(q||'').replace(/[,()*%\\:"']/g,' ').trim();let r=sb.from('public_songs').select('*').order('created_at',{ascending:false}).limit(60);if(t)r=r.or(`title.ilike.*${t}*,artist.ilike.*${t}*,album.ilike.*${t}*`);
@@ -293,7 +293,7 @@ const id=crypto.randomUUID?crypto.randomUUID():([1e7]+-1e3+-4e3+-8e3+-1e11).repl
 try{const up=await sb.storage.from('public-audio').upload(path,s.f,{contentType:s.f.type||fmime(ex),upsert:false});if(up.error)throw up.error;
 if(s.cv&&/^data:image/.test(s.cv)){const cp=u.id+'/'+id+'.jpg';const r2=await sb.storage.from('public-audio').upload(cp,await (await fetch(s.cv)).blob(),{contentType:'image/jpeg',upsert:false});if(!r2.error)cvp=cp}
 const ins=await sb.from('public_songs').insert({id,owner_id:u.id,song_key:s.key,title:(s.t||'Sem título').slice(0,300),artist:s.a&&s.a!='Artista desconhecido'?s.a:null,album:s.al||null,genre:s.g||null,duration:isFinite(s.d)?s.d:null,mime:s.f.type||fmime(ex),size:s.f.size,audio_path:path,cover_path:cvp}).select('id,song_key,audio_path,cover_path').single();
-if(ins.error){await sb.storage.from('public-audio').remove([path,cvp].filter(Boolean));throw ins.error}MYPUB.set(s.key,ins.data);return{ok:true}}catch(e){return{ok:false,msg:pubErr(e)}}}
+if(ins.error){await sb.storage.from('public-audio').remove([path,cvp].filter(Boolean));throw ins.error}MYPUB.set(s.key,ins.data);myk().add(s.key);if(s.t)myk().add(tnorm(s.t));myKeep();return{ok:true}}catch(e){return{ok:false,msg:pubErr(e)}}}
 A.publishNow=async()=>{const s=get(sel);A.x();if(!s||!s.f||s.pub)return;if(!navigator.onLine){msg='Sem internet. Publique quando conectar.';return draw()}
 if(window.aqLoadSb)await aqLoadSb();const u=await me();if(!u){msg='Entre na sua conta para publicar (Perfil > Editar perfil > Entrar ou criar conta).';return draw()}
 msg='Publicando “'+s.t+'”...';draw();const r=await publishOne(s,u);
@@ -321,7 +321,7 @@ A.adminverify=async id=>{if(!window.aqIsAdmin)return;try{const cur=await sb.from
 A.askunpub=pid=>{const r=[...MYPUB.values()].find(x=>x.id==pid),s=PUB.find(x=>x.pid==pid)||S.find(x=>r&&x.key==r.song_key);dlg(`<h2>Despublicar?</h2><p>${s?'“'+E(s.t)+'” ':'A música '}sai do catálogo e ninguém mais encontra em Buscar. A cópia na sua biblioteca continua aqui.</p>${opt('unpub','Despublicar',pid)}`)};
 A.unpub=async pid=>{A.x();if(!navigator.onLine){msg='Sem internet. Despublique quando conectar.';return draw()}try{if(window.aqLoadSb)await aqLoadSb();const u=await me();if(!u)throw Error('login');
 const r=await sb.from('public_songs').delete().eq('id',pid).select('audio_path,cover_path');if(r.error)throw r.error;const x=r.data&&r.data[0];if(x)await sb.storage.from('public-audio').remove([x.audio_path,x.cover_path].filter(Boolean));
-for(const[k,v]of MYPUB)if(v.id==pid)MYPUB.delete(k);PUB=PUB.filter(s=>s.pid!=pid);msg=x?'Música despublicada. A cópia na sua biblioteca continua.':'Essa música já não estava publicada.'}catch(e){msg=String(e&&e.message)=='login'?'Entre na sua conta para despublicar.':pubErr(e)}draw();if(tab=='Buscar')pubLoad()};
+for(const[k,v]of MYPUB)if(v.id==pid){MYPUB.delete(k);myk().delete(k);if(v.title)myk().delete(tnorm(v.title))}myKeep();PUB=PUB.filter(s=>s.pid!=pid);msg=x?'Música despublicada. A cópia na sua biblioteca continua.':'Essa música já não estava publicada.'}catch(e){msg=String(e&&e.message)=='login'?'Entre na sua conta para despublicar.':pubErr(e)}draw();if(tab=='Buscar')pubLoad()};
 {const _tab=A.tab;A.tab=n=>{_tab(n);if(n=='Buscar')pubLoad()}}
 document.onclick=e=>{const b=e.target.closest('[data-a]');if(b){const i=b.dataset.id;A[b.dataset.a](i&&!isNaN(i)?+i:i)}};
 document.oninput=e=>{const t=e.target;if(t.id=='q'){q=t.value;$('ls').innerHTML=body();clearTimeout(PUBt);PUBt=setTimeout(pubLoad,450)}if(t.id=='seek'&&au.duration)au.currentTime=t.value/1000*au.duration;if(t.id=='vol'){au.volume=t.value;t.style.setProperty('--p',t.value*100+'%')}if(t.id=='sort'){sort=t.value;draw()}};
