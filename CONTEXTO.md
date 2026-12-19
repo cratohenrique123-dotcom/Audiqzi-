@@ -99,3 +99,11 @@ Arquivos feitos fora deste repositório podem vir com a logo/abertura antiga e n
 - Músicas publicadas por você são reconhecidas pela chave do arquivo e também pelo título (função `mineS`), então sempre mostram seu @ e o selo, mesmo se o arquivo for readicionado. A lista é salva no aparelho logo após publicar (`aq_myk_<conta>`).
 - Limpeza feita no Supabase: removidas as cópias de músicas/playlists das contas @juh e @cazin (perfis, foto, banner e os 7k da @juh mantidos). @japaqzi e o catálogo público não foram alterados.
 - Cache do service worker: `audiqzi-v9`.
+
+## Atualização 19/12/2026 (2)
+- Perfil público agora é uma página inteira (`#pp`, `A.pview`): banner, foto, nome + selo, @, seguidores/seguindo/curtidas, bio, botão Seguir, TikTok/Instagram e a lista de músicas com botão de tocar tudo. Abre direto ao tocar no @ dentro do player (`A.pwho`) ou pelo menu ⋮ → "Ver perfil".
+- `public_profiles` ganhou `banner`, `tiktok`, `instagram` (migration `audiqzi_public_profile_extra`). O banner é enviado ao bucket público `avatars` em `<id>/banner.jpg` pelo `syncPublicProfile`.
+- Painel admin virou página inteira (`#adm`): números no topo, abas Músicas / Usuários / Ações, busca, remover com confirmação, dar/tirar selo na hora, "Publicar todas" em Ações.
+- Botão voltar do Android: cada aba/tela/janela aberta pelo toque vira um passo do histórico (`history.pushState` com o estado da tela). Voltar retorna exatamente à tela anterior; só sai do app no Início sem nada aberto. Os passos são criados no toque do usuário porque o Chrome pula passos criados sem toque (era isso que fazia o app fechar).
+- Overlays (ordem de baixo pra cima): `#full`, `#pp`, `#adm`, `#dlg`.
+- Cache do service worker: `audiqzi-v10`.
