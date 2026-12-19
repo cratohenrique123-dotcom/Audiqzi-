@@ -78,15 +78,53 @@ body.picking #mini,body.picking nav{display:none}
 @keyframes aqGlow{50%{opacity:.6}}
 @media(prefers-reduced-motion:reduce){#intro .lk,#intro .lk:before,#intro .mk i,#intro .wm{animation:none}}
 .logo i b{background:linear-gradient(180deg,var(--t) -10%,var(--a) 85%)!important}
-.who h1 .vb{width:22px;height:22px;vertical-align:middle;margin-left:6px}.who h1 .vb svg{width:11px;height:11px;stroke-width:3}.stl{display:block;background:none;border:0;color:inherit;font:inherit;font-size:13px;padding:6px 0 0;text-align:left;opacity:.9;cursor:pointer}.stl b{font-weight:800}</style></head><body>
+.who h1 .vb{width:22px;height:22px;vertical-align:middle;margin-left:6px}.who h1 .vb svg{width:11px;height:11px;stroke-width:3}.stl{display:block;background:none;border:0;color:inherit;font:inherit;font-size:13px;padding:6px 0 0;text-align:left;opacity:.9;cursor:pointer}.stl b{font-weight:800}#pp,#adm{background:var(--bg);color:var(--t);padding:0 0 calc(30px + env(safe-area-inset-bottom,0px))}
+#pp>div,#adm>div{max-width:560px;margin:auto;position:relative}
+.ppb{height:190px;background:linear-gradient(160deg,rgb(var(--g)),#14141a) center/cover;position:relative}
+.ppb::after{content:"";position:absolute;inset:0;background:linear-gradient(#0006,transparent 35%,var(--bg))}
+.ppx{position:absolute;z-index:2;left:12px;top:calc(10px + env(safe-area-inset-top,0px));width:40px;height:40px;border-radius:50%;background:#0008;color:#fff;display:flex;align-items:center;justify-content:center;border:0}
+.ppx svg{width:22px;height:22px}
+.ppc{padding:0 20px;text-align:center;margin-top:-62px;position:relative;z-index:1}
+.ppa{width:118px;height:118px;border-radius:50%;margin:auto;background:var(--s) center/cover;border:4px solid var(--bg);box-shadow:0 12px 34px #000b;display:flex;align-items:center;justify-content:center}
+.ppc h1{margin:12px 0 0;font-size:26px;overflow-wrap:anywhere}.ppc h1 .vb{width:22px;height:22px;vertical-align:middle;margin-left:6px}.ppc h1 .vb svg{width:11px;height:11px;stroke-width:3}
+.ppu{color:var(--m);font-size:14px}
+.pps{display:flex;justify-content:center;gap:0;margin:16px 0 4px}
+.pps div{flex:1;max-width:120px}.pps b{display:block;font-size:20px;font-weight:800}.pps small{font-size:12px;color:var(--m)}
+.ppbio{white-space:pre-wrap;overflow-wrap:anywhere;margin:12px auto 0;max-width:420px;color:var(--t);opacity:.9}
+.ppr{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:16px 0 6px}
+.ppr .b,.ppr .c,.ppr a{min-height:42px;padding:0 22px;border-radius:30px;font-weight:700;display:inline-flex;align-items:center;gap:6px;text-decoration:none}
+.ppr a{background:var(--s);color:var(--t)}
+.ppf{background:var(--a)!important;color:#000!important;min-width:150px;justify-content:center}
+.pph{display:flex;align-items:center;justify-content:space-between;padding:0 16px;margin-top:18px}.pph h2{margin:0;font-size:20px}
+.ppl{padding:0 16px}
+.ppplay{width:48px;height:48px;border-radius:50%;background:var(--a);color:#000;display:flex;align-items:center;justify-content:center;border:0}.ppplay svg{width:22px;height:22px}
+.whob{background:none;border:0;padding:0;color:inherit;font:inherit;cursor:pointer;text-align:left}
+.ah{position:sticky;top:0;z-index:2;background:var(--bg);padding:calc(10px + env(safe-area-inset-top,0px)) 16px 10px;display:flex;align-items:center;gap:10px}
+.ah .ppx{position:static;background:var(--s);color:var(--t)}.ah h1{margin:0;font-size:22px;flex:1}
+.ak{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;padding:4px 16px 8px}
+.ak div{background:var(--s);border-radius:16px;padding:14px}.ak b{display:block;font-size:24px;font-weight:800}.ak small{color:var(--m);font-size:12px}
+.at{display:flex;gap:6px;padding:8px 16px;position:sticky;top:calc(60px + env(safe-area-inset-top,0px));background:var(--bg);z-index:2}
+.at button{flex:1;min-height:38px;border-radius:30px;background:var(--s);color:var(--t);font-weight:700;border:0}.at button.on{background:var(--t);color:var(--bg)}
+.aq{padding:4px 16px 8px}.aq input{width:100%;box-sizing:border-box;min-height:42px;border-radius:30px;border:0;padding:0 16px;background:var(--s);color:var(--t);font:inherit}
+.al{padding:0 16px}.ar{display:flex;align-items:center;gap:12px;padding:8px 0;border-bottom:1px solid var(--s)}
+.ar .th{width:46px;height:46px;border-radius:8px;flex:none;background:var(--s) center/cover;display:flex;align-items:center;justify-content:center}.ar .th.r{border-radius:50%}
+.ar .tx{flex:1;min-width:0}.ar .tx b,.ar .tx small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ar .tx small{color:var(--m);font-size:12px}
+.ar button{min-height:32px;padding:0 14px;border-radius:30px;border:0;font-weight:700;font-size:12px;background:var(--s);color:var(--t);flex:none}
+.ar button.dg{background:#ff4d5e22;color:#ff6b78}.ar button.ok{background:#1d9bf0;color:#fff}
+.aa{padding:8px 16px}.aa .card{background:var(--s);border-radius:18px;padding:16px;margin-bottom:12px;text-align:left}.aa .card p{margin:6px 0 12px;color:var(--m);font-size:13px}
+.aa .card button{min-height:42px;padding:0 20px;border-radius:30px;border:0;font-weight:700;background:var(--a);color:#000}
+.ae{color:var(--m);text-align:center;padding:24px 0;font-size:14px}
+</style></head><body>
 <main id="v"></main>
 <div id="mini" hidden></div>
 <nav id="nav"></nav>
 <div id="full" class="sheet" hidden></div>
+<div id="pp" class="sheet" hidden></div>
+<div id="adm" class="sheet" hidden></div>
 <div id="dlg" class="sheet" hidden></div>
 <input type="file" id="fi" accept="audio/*" multiple hidden><input type="file" id="fo" webkitdirectory multiple hidden>
 <script>
-const IC={play:'M7 4l13 8-13 8z',pause:'M7 4h3v16H7zM14 4h3v16h-3z',next:'M5 5l10 7-10 7zM19 5v14',prev:'M19 5L9 12l10 7zM5 5v14',dots:'M12 5h.01M12 12h.01M12 19h.01',heart:'M12 20S3 14.5 3 8.5C3 4 9 3 12 7c3-4 9-3 9 1.500 0 6-9 11.500-9 11.500z',sh:'M3 6h3c5 0 7 12 12 12h3M3 18h3c5 0 7-12 12-12h3M18 3l3 3-3 3M18 15l3 3-3 3',rp:'M17 2l4 4-4 4M3 11V9a3 3 0 013-3h15M7 22l-4-4 4-4M21 13v2a3 3 0 01-3 3H3',down:'M6 9l6 6 6-6',clock:'M12 3a9 9 0 100 18 9 9 0 000-18zM12 7v5l3 2',note:'M9 18V5l11-2v13M9 18a3 3 0 11-6 0 3 3 0 016 0zM20 16a3 3 0 11-6 0 3 3 0 016 0z',home:'M3 11l9-8 9 8v10h-6v-6H9v6H3z',find:'M11 4a7 7 0 100 14 7 7 0 000-14zM16 16l5 5',lib:'M4 4v16M9 4v16M14 5l5 15',list:'M3 6h13M3 11h13M3 16h8M19 9v8a2 2 0 11-2-2h2',add:'M12 16V4M7 9l5-5 5 5M4 20h16',user:'M12 4a4 4 0 100 8 4 4 0 000-8zM4 21c0-8 16-8 16 0',sun:'M12 8a4 4 0 100 8 4 4 0 000-8zM12 2v2M12 20v2M2 12h2M20 12h2',check:'M5 13l4 4L19 7'},I=(n,f='')=>`<svg class="${f}" viewBox="0 0 24 24"><path d="${IC[n]}"/></svg>`;
+const IC={play:'M7 4l13 8-13 8z',pause:'M7 4h3v16H7zM14 4h3v16h-3z',next:'M5 5l10 7-10 7zM19 5v14',prev:'M19 5L9 12l10 7zM5 5v14',dots:'M12 5h.01M12 12h.01M12 19h.01',heart:'M12 20S3 14.5 3 8.5C3 4 9 3 12 7c3-4 9-3 9 1.500 0 6-9 11.500-9 11.500z',sh:'M3 6h3c5 0 7 12 12 12h3M3 18h3c5 0 7-12 12-12h3M18 3l3 3-3 3M18 15l3 3-3 3',rp:'M17 2l4 4-4 4M3 11V9a3 3 0 013-3h15M7 22l-4-4 4-4M21 13v2a3 3 0 01-3 3H3',left:'M15 6l-6 6 6 6',down:'M6 9l6 6 6-6',clock:'M12 3a9 9 0 100 18 9 9 0 000-18zM12 7v5l3 2',note:'M9 18V5l11-2v13M9 18a3 3 0 11-6 0 3 3 0 016 0zM20 16a3 3 0 11-6 0 3 3 0 016 0z',home:'M3 11l9-8 9 8v10h-6v-6H9v6H3z',find:'M11 4a7 7 0 100 14 7 7 0 000-14zM16 16l5 5',lib:'M4 4v16M9 4v16M14 5l5 15',list:'M3 6h13M3 11h13M3 16h8M19 9v8a2 2 0 11-2-2h2',add:'M12 16V4M7 9l5-5 5 5M4 20h16',user:'M12 4a4 4 0 100 8 4 4 0 000-8zM4 21c0-8 16-8 16 0',sun:'M12 8a4 4 0 100 8 4 4 0 000-8zM12 2v2M12 20v2M2 12h2M20 12h2',check:'M5 13l4 4L19 7'},I=(n,f='')=>`<svg class="${f}" viewBox="0 0 24 24"><path d="${IC[n]}"/></svg>`;
 const $=id=>document.getElementById(id),au=new Audio(),E=s=>String(s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
 let S=[],P=[],Q=[],qi=0,tab='Início',q='',sort='added',pl=null,sh=false,rp=0,url,db,T=null,msg='';
 const get=id=>S.find(s=>s.id==id)||PUB.find(s=>s.id==id)||(PUBnow&&PUBnow.id==id?PUBnow:undefined),cur=()=>get(Q[qi]),fmt=x=>isFinite(x)?Math.floor(x/60)+':'+String(Math.floor(x%60)).padStart(2,'0'):'0:00';
@@ -158,7 +196,7 @@ $('nav').innerHTML=[['Início','home'],['Buscar','find'],['Biblioteca','lib'],['
 function mini(){const s=cur();$('mini').hidden=!s;if(s){$('mini').innerHTML=`<div class="i"><button class="ring f" data-a="pp" aria-label="Tocar ou pausar"><span>${I(au.paused?'play':'pause')}</span></button><button data-a="full"><span class="tx"><b>${E(s.t)}</b><small>${whoH(s)}</small></span></button><button data-a="fav" data-id="${s.id}" class="${s.fav?'on f':''}" aria-label="Favoritar">${I('heart')}</button><button data-a="next" class="f" aria-label="Próxima">${I('next')}</button></div>`;time()}}
 function full(){const s=cur();if(!s||$('full').hidden)return;
 $('full').innerHTML=`<div>${s.cv?`<div class="bg" style="background-image:url(${s.cv})"></div>`:`<div class="bg" style="background:hsl(${hue(s)} 80% 45%)"></div>`}<div style="position:relative"><div class="ct"><button data-a="close" aria-label="Fechar">${I('down')}</button><small>Tocando agora</small><button data-a="menu" data-id="${s.id}" aria-label="Opções">${I('dots')}</button></div><div id="big">${disc(s)}</div>
-<div class="i"><div class="tx"><h1 style="font-size:23px">${E(s.t)}</h1><small>${whoH(s)}</small></div><button data-a="fav" data-id="${s.id}" class="${s.fav?'on f':''}" aria-label="Favoritar">${I('heart')}</button></div>
+<div class="i"><div class="tx"><h1 style="font-size:23px">${E(s.t)}</h1><small>${canWho(s)?`<button class="whob" data-a="pwho" data-id="${s.id}">${whoH(s)}</button>`:whoH(s)}</small></div><button data-a="fav" data-id="${s.id}" class="${s.fav?'on f':''}" aria-label="Favoritar">${I('heart')}</button></div>
 <input type="range" id="seek" max="1000" value="0" aria-label="Progresso"><small id="tm"></small>
 <div class="ct"><button data-a="sh" class="${sh?'on':''}" aria-label="Aleatório">${I('sh')}</button><button data-a="prev" class="f" aria-label="Anterior">${I('prev')}</button><button data-a="pp" class="play f" aria-label="Tocar ou pausar">${I(au.paused?'play':'pause')}</button><button data-a="next" class="f" aria-label="Próxima">${I('next')}</button><button data-a="rp" class="${rp?'on':''}" aria-label="Repetir">${I('rp')}${rp==2?'1':''}</button></div>
 <div class="row"><button class="c ${T?'on':''}" data-a="timer">${I('clock')}${T?'Timer ativo':'Timer'}</button></div>
@@ -240,7 +278,11 @@ let photo=null;const ph=PF.photo||'';
 if(/^av:[mf]$/.test(ph))photo=ph;else if(/^data:image/.test(ph))try{let h=0;for(let i=0;i<ph.length;i+=97)h=(h*31+ph.charCodeAt(i))|0;const key='aq_avh_'+u.id,hv=String(h);
 if(aqLS(key+'_u')&&aqLS(key)==hv)photo=aqLS(key+'_u');else{const blob=await (await fetch(ph)).blob(),p=u.id+'/avatar.jpg',up=await sb.storage.from('avatars').upload(p,blob,{upsert:true,contentType:'image/jpeg'});if(up.error)throw up.error;
 photo=sb.storage.from('avatars').getPublicUrl(p).data.publicUrl+'?v='+(h>>>0).toString(36);aqLS(key,hv);aqLS(key+'_u',photo)}}catch(e){photo=null}
-const put=un=>sb.from('public_profiles').upsert({id:u.id,username:un,name:(PF.name||'').slice(0,60)||null,bio:(PF.bio||'').slice(0,300)||null,photo,updated_at:new Date().toISOString()},{onConflict:'id'});
+let banner=null;const bn=PF.banner||'';if(/^https?:/.test(bn))banner=bn.slice(0,500);else if(/^data:image/.test(bn))try{let h=0;for(let i=0;i<bn.length;i+=97)h=(h*31+bn.charCodeAt(i))|0;const key='aq_bnh_'+u.id,hv=String(h);
+if(aqLS(key+'_u')&&aqLS(key)==hv)banner=aqLS(key+'_u');else{const blob=await (await fetch(bn)).blob(),p=u.id+'/banner.jpg',up=await sb.storage.from('avatars').upload(p,blob,{upsert:true,contentType:'image/jpeg'});if(up.error)throw up.error;
+banner=sb.storage.from('avatars').getPublicUrl(p).data.publicUrl+'?v='+(h>>>0).toString(36);aqLS(key,hv);aqLS(key+'_u',banner)}}catch(e){banner=null}
+const soc=v=>(v||'').toString().replace(/^@+/,'').slice(0,60)||null,base0={id:u.id,name:(PF.name||'').slice(0,60)||null,bio:(PF.bio||'').slice(0,300)||null,photo,updated_at:new Date().toISOString()},extra={banner,tiktok:soc(PF.tt),instagram:soc(PF.ig)};
+const put=async un=>{let r=await sb.from('public_profiles').upsert({...base0,...extra,username:un},{onConflict:'id'});if(r.error&&/column|schema/i.test(String(r.error.message||'')))r=await sb.from('public_profiles').upsert({...base0,username:un},{onConflict:'id'});return r};
 try{let r=await put(base);const dup=e=>e&&/23505|duplicate|unique/i.test(String(e.code||'')+' '+String(e.message||''));
 if(r.error&&dup(r.error)&&!clean(PF.user))r=await put(base.slice(0,15)+'_'+tag);
 if(r.error)return dup(r.error)?'Esse nome de usuário já está em uso. Escolha outro.':'';if(!PF.user){PF.user=r.error?'':(await sb.from('public_profiles').select('username').eq('id',u.id).maybeSingle()).data?.username||'';if(PF.user)savePF()}}catch(e){}
@@ -258,26 +300,43 @@ const songIds=x.data.map(r=>r.id);let likes=new Map();
 if(songIds.length)try{const lr=await sb.from('song_likes').select('song_id,user_id').in('song_id',songIds);if(!lr.error)for(const row of lr.data){const e=likes.get(row.song_id)||{n:0,mine:false};e.n++;if(u&&row.user_id==u.id)e.mine=true;likes.set(row.song_id,e)}}catch(e){}
 PUB=x.data.map(r=>pubSong(r,u,profiles,likes));
 PUBst=x.data.length?'':t?'Nenhuma música publicada com esse nome.':'Ainda não há músicas publicadas. Publique uma pelo menu ⋮ de uma música.';pubPaint()}
-A.pplay=id=>{const v=PUB.filter(s=>$('publicList')&&$('publicList').querySelector(`[data-id="${s.id}"]`)).map(s=>s.id);Q=v.length?v:[id];qi=Math.max(0,Q.indexOf(id));load()};
+A.pplay=id=>{const bx=(!$('pp').hidden&&$('pp').querySelector(`[data-id="${id}"]`))?$('pp'):$('publicList');const v=PUB.filter(s=>bx&&bx.querySelector(`[data-a="pplay"][data-id="${s.id}"]`)).map(s=>s.id);Q=v.length?v:[id];qi=Math.max(0,Q.indexOf(id));load()};
 A.like=async id=>{const s=get(id);if(!s||!s.pub)return;if(!navigator.onLine){msg='Sem internet para curtir agora.';return draw()}
 if(window.aqLoadSb)await aqLoadSb();const u=await me();if(!u){msg='Entre na sua conta para curtir (Perfil > Editar perfil > Entrar ou criar conta).';return draw()}
 const was=s.liked;s.liked=!was;s.likes=Math.max(0,(s.likes||0)+(was?-1:1));pubPaint();
 const loc=S.find(x=>x.key=='pub:'+s.pid);if(loc){if(loc.fav!=s.liked){loc.fav=s.liked;save('songs',loc)}}else if(s.liked)A.psave(s.id,1,1);MYSTt=0;
 try{if(was)await sb.from('song_likes').delete().eq('song_id',s.pid).eq('user_id',u.id);else{const r=await sb.from('song_likes').insert({song_id:s.pid,user_id:u.id});if(r.error)throw r.error}}catch(e){s.liked=was;s.likes=Math.max(0,(s.likes||0)+(was?1:-1));pubPaint()}};
-A.pview=async uid=>{dlg('<h2>Perfil</h2><p><small>Carregando...</small></p>');
+function canWho(s){return!!(s&&(s.ownerId||s.ow||mineS(s)))}
+A.pwho=async id=>{const s=get(id)||PUB.find(x=>x.id==id);if(!s)return;if(s.ownerId)return A.pview(s.ownerId);
+if(!navigator.onLine){msg='Sem internet para abrir o perfil.';return draw()}
+try{if(window.aqLoadSb)await aqLoadSb();if(!s.ow&&mineS(s)){const u=await me();if(u)return A.pview(u.id)}
+const r=await sb.from('public_profiles').select('id').eq('username',(s.ow||PF.user||'').toLowerCase()).maybeSingle();if(r.data)A.pview(r.data.id)}catch(e){}};
+A.pclose=()=>{$('pp').hidden=true};
+const ppShell=x=>`<div><button class="ppx" data-a="pclose" aria-label="Voltar">${I('left')}</button>${x}</div>`;
+A.pview=async uid=>{$('dlg').hidden=true;const pp=$('pp');pp.innerHTML=ppShell('<div class="ppb"></div><div class="ppc"><div class="ppa"></div><p class="ppu">Carregando perfil...</p></div>');pp.hidden=false;pp.scrollTop=0;pp.dataset.uid=uid;
+if(!navigator.onLine){pp.innerHTML=ppShell('<div class="ppb"></div><div class="ppc"><div class="ppa">'+I('user')+'</div><p class="ppu">Sem internet. Conecte para ver este perfil.</p></div>');return}
 try{if(window.aqLoadSb)await aqLoadSb();
 const meU=await me();
-const[pr,songsR,folC,ingC]=await Promise.all([sb.from('public_profiles').select('username,photo,verified,bonus_followers').eq('id',uid).maybeSingle(),sb.from('public_songs').select('*').eq('owner_id',uid).order('created_at',{ascending:false}).limit(60),sb.from('follows').select('follower_id',{count:'exact',head:true}).eq('followee_id',uid),sb.from('follows').select('followee_id',{count:'exact',head:true}).eq('follower_id',uid)]);
+let pr=await sb.from('public_profiles').select('username,name,bio,photo,banner,tiktok,instagram,verified,bonus_followers').eq('id',uid).maybeSingle();
+if(pr.error)pr=await sb.from('public_profiles').select('username,name,bio,photo,verified,bonus_followers').eq('id',uid).maybeSingle();
+const[songsR,folC,ingC]=await Promise.all([sb.from('public_songs').select('*').eq('owner_id',uid).order('created_at',{ascending:false}).limit(100),sb.from('follows').select('follower_id',{count:'exact',head:true}).eq('followee_id',uid),sb.from('follows').select('followee_id',{count:'exact',head:true}).eq('follower_id',uid)]);
 const p=pr.data||{username:'usuário',verified:false,photo:null},mine=!!(meU&&meU.id==uid);let amFollowing=false;
 if(meU&&!mine){const fr=await sb.from('follows').select('follower_id').eq('follower_id',meU.id).eq('followee_id',uid).maybeSingle();amFollowing=!!fr.data}
 const songIds=(songsR.data||[]).map(r=>r.id);let likes=new Map();
 if(songIds.length)try{const lr=await sb.from('song_likes').select('song_id,user_id').in('song_id',songIds);if(!lr.error)for(const row of lr.data){const e=likes.get(row.song_id)||{n:0,mine:false};e.n++;if(meU&&row.user_id==meU.id)e.mine=true;likes.set(row.song_id,e)}}catch(e){}
 const profMap=new Map([[uid,p]]),songs=(songsR.data||[]).map(r=>pubSong(r,meU,profMap,likes));
-for(const s of songs)if(!PUB.some(x=>x.id==s.id))PUB.push(s);
-dlg(`<div style="text-align:center">${p.photo?`<div class="d cv" style="width:100px;height:100px;border-radius:50%;margin:auto;background-image:url(${photoURL(p.photo)})"></div>`:`<div class="d" style="width:100px;height:100px;border-radius:50%;margin:auto">${I('user')}</div>`}<h2>@${E(p.username)}${p.verified?' <span class="vb">'+I('check')+'</span>':''}</h2><small><b>${fk((folC.count||0)+(p.bonus_followers||0))}</b> seguidores · <b>${fk(ingC.count||0)}</b> seguindo</small></div>`
-+(mine?'':`<p style="text-align:center">${opt(amFollowing?'unfollow':'follow',amFollowing?'Deixar de seguir':'Seguir',uid)}</p>`)
-+'<h2>Músicas publicadas</h2>'+(songs.length?songs.map(pubRow).join(''):'<small>Nenhuma música publicada.</small>'))
-}catch(e){dlg('<h2>Perfil</h2><p><small>Não foi possível carregar este perfil agora.</small></p>')}};
+for(const s of songs){const i=PUB.findIndex(x=>x.id==s.id);if(i<0)PUB.push(s);else PUB[i]=s}
+const tl=songs.reduce((a,s)=>a+(s.likes||0),0),fol=(folC.count||0)+(p.bonus_followers||0),av=photoURL(p.photo),nm=p.name||p.username;
+const soc=[['tiktok','TikTok','https://www.tiktok.com/@'],['instagram','Instagram','https://instagram.com/']].filter(x=>p[x[0]]).map(x=>`<a href="${x[2]}${encodeURIComponent(p[x[0]])}" target="_blank" rel="noopener">${x[1]}</a>`).join('');
+if(pp.dataset.uid!=uid||pp.hidden)return;
+pp.innerHTML=ppShell(`<div class="ppb" ${p.banner?`style="background-image:url(${p.banner})"`:''}></div><div class="ppc"><div class="ppa" ${av?`style="background-image:url(${av})"`:''}>${av?'':I('user')}</div>
+<h1>${E(nm)}${p.verified?VB():''}</h1><div class="ppu">@${E(p.username)}</div>
+<div class="pps"><div><b>${fk(fol)}</b><small>seguidores</small></div><div><b>${fk(ingC.count||0)}</b><small>seguindo</small></div><div><b>${fk(tl)}</b><small>curtidas</small></div></div>
+${p.bio?`<p class="ppbio">${E(p.bio)}</p>`:''}
+<div class="ppr">${mine?`<button class="c" data-a="pclose">Este é você</button>`:amFollowing?`<button class="c" data-a="unfollow" data-id="${uid}">Seguindo ✓</button>`:`<button class="b ppf" data-a="follow" data-id="${uid}">Seguir</button>`}${soc}</div></div>
+<div class="pph"><h2>Músicas · ${songs.length}</h2>${songs.length?`<button class="ppplay" data-a="pplay" data-id="${songs[0].id}" aria-label="Tocar tudo">${I('play')}</button>`:''}</div>
+<div class="ppl">${songs.length?songs.map(pubRow).join(''):'<p class="ae">Nenhuma música publicada ainda.</p>'}</div>`)
+}catch(e){if(pp.dataset.uid==uid)pp.innerHTML=ppShell('<div class="ppb"></div><div class="ppc"><div class="ppa">'+I('user')+'</div><p class="ppu">Não foi possível carregar este perfil agora.</p></div>')}};
 A.myfol=async()=>{if(!MYST)return;dlg('<h2>Seguidores</h2><p><small>Carregando...</small></p>');try{const r=await sb.from('follows').select('follower_id').eq('followee_id',MYST.uid).order('created_at',{ascending:false}).limit(100);const ids=(r.data||[]).map(x=>x.follower_id);let ps=[];if(ids.length){const q=await sb.from('public_profiles').select('id,username,verified').in('id',ids);ps=q.data||[]}
 dlg(`<h2>Seguidores</h2><p><small>${fk(MYST.fol)} seguidores · ${fk(MYST.ing)} seguindo · ${fk(MYST.lk)} curtidas</small></p>`+opt('pview','Ver meu perfil público',MYST.uid)+ps.map(p=>opt('pview','@'+p.username+(p.verified?' ✓':''),p.id)).join(''))}catch(e){dlg('<h2>Seguidores</h2><p><small>Não foi possível carregar agora.</small></p>')}};
 A.follow=async uid=>{if(!navigator.onLine){msg='Sem internet.';return draw()}if(window.aqLoadSb)await aqLoadSb();const u=await me();if(!u){msg='Entre na sua conta para seguir.';return draw()}try{const r=await sb.from('follows').insert({follower_id:u.id,followee_id:uid});if(r.error)throw r.error}catch(e){}A.pview(uid)};
@@ -308,16 +367,31 @@ let ok=0,big=0,fail=0;
 for(let i=0;i<todo.length;i++){const r=await publishOne(todo[i],u);if(r.ok)ok++;else if(r.msg=='maior que 15 MB')big++;else fail++;const el=$('pgb');if(el)el.textContent=(i+1)+' de '+todo.length}
 dlg(`<h2>Pronto</h2><p><small>${ok} publicada(s).${big?' '+big+' maior(es) que 15 MB.':''}${fail?' '+fail+' com erro.':''}</small></p>`);
 if(tab=='Buscar')pubLoad()};
-A.admin=async()=>{if(!window.aqIsAdmin)return;dlg('<h2>Painel admin</h2><p><small>Carregando...</small></p>');
+let ADM={t:'m',q:'',songs:[],users:[],lk:new Map(),fo:new Map()};
+const admShell=x=>`<div><div class="ah"><button class="ppx" data-a="admclose" aria-label="Voltar">${I('left')}</button><h1>Painel admin</h1></div>${x}</div>`;
+A.admclose=()=>{$('adm').hidden=true};
+A.admtab=t=>{ADM.t=t;ADM.q='';admPaint();$('adm').scrollTop=0};
+function admList(){const q=ADM.q.trim().toLowerCase(),un=id=>(ADM.users.find(u=>u.id==id)||{}).username||'?';
+if(ADM.t=='m'){const a=ADM.songs.filter(r=>!q||(r.title||'').toLowerCase().includes(q)||un(r.owner_id).includes(q));
+return a.length?a.map(r=>`<div class="ar"><div class="th" ${r.cover_path?`style="background-image:url(${pubURL(r.cover_path)})"`:''}>${r.cover_path?'':I('note')}</div><div class="tx"><b>${E(r.title)}</b><small>@${E(un(r.owner_id))} · ${fk((ADM.lk.get(r.id)||0)+(r.bonus_likes||0))} curtidas</small></div><button class="dg" data-a="admaskrm" data-id="${r.id}">Remover</button></div>`).join(''):'<p class="ae">Nenhuma música encontrada.</p>'}
+const a=ADM.users.filter(u=>!q||(u.username||'').includes(q)||(u.name||'').toLowerCase().includes(q));
+return a.length?a.map(u=>{const av=photoURL(u.photo),n=ADM.songs.filter(r=>r.owner_id==u.id).length;return`<div class="ar"><div class="th r" ${av?`style="background-image:url(${av})"`:''}>${av?'':I('user')}</div><div class="tx"><b>${E(u.name||u.username)}${u.verified?VB():''}</b><small>@${E(u.username)} · ${fk((ADM.fo.get(u.id)||0)+(u.bonus_followers||0))} seguidores · ${n} músicas</small></div><button class="${u.verified?'':'ok'}" data-a="adminverify" data-id="${u.id}">${u.verified?'Tirar selo':'Dar selo'}</button></div>`}).join(''):'<p class="ae">Ninguém encontrado.</p>'}
+function admPaint(){const m=$('adm');if(!m)return;const ver=ADM.users.filter(u=>u.verified).length,tl=ADM.songs.reduce((a,r)=>a+(ADM.lk.get(r.id)||0)+(r.bonus_likes||0),0);
+m.innerHTML=admShell(`<div class="ak"><div><b>${ADM.songs.length}</b><small>músicas públicas</small></div><div><b>${ADM.users.length}</b><small>usuários</small></div><div><b>${ver}</b><small>verificados</small></div><div><b>${fk(tl)}</b><small>curtidas no total</small></div></div>
+<div class="at"><button class="${ADM.t=='m'?'on':''}" data-a="admtab" data-id="m">Músicas</button><button class="${ADM.t=='u'?'on':''}" data-a="admtab" data-id="u">Usuários</button><button class="${ADM.t=='a'?'on':''}" data-a="admtab" data-id="a">Ações</button></div>
+${ADM.t=='a'?`<div class="aa"><div class="card"><b>Publicar todas as minhas músicas</b><p>Publica de uma vez as músicas deste aparelho que ainda não estão no catálogo. Precisa do áudio salvo aqui.</p><button data-a="adminpuball">Publicar todas</button></div><div class="card"><b>Atualizar dados</b><p>Recarrega músicas, usuários e números.</p><button data-a="admin">Atualizar</button></div></div>`
+:`<div class="aq"><input id="admq" type="search" placeholder="${ADM.t=='m'?'Buscar música ou @':'Buscar usuário'}" value="${E(ADM.q)}"></div><div class="al" id="adml">${admList()}</div>`}`);
+const qi=$('admq');if(qi)qi.oninput=()=>{ADM.q=qi.value;const l=$('adml');if(l)l.innerHTML=admList()}}
+A.admin=async()=>{if(!window.aqIsAdmin)return;$('dlg').hidden=true;const m=$('adm');if(m.hidden){m.innerHTML=admShell('<p class="ae">Carregando...</p>');m.hidden=false;m.scrollTop=0}
+if(!navigator.onLine){m.innerHTML=admShell('<p class="ae">Sem internet. Conecte para usar o painel.</p>');return}
 try{if(window.aqLoadSb)await aqLoadSb();
-const[songsR,usersR]=await Promise.all([sb.from('public_songs').select('id,title,owner_id').order('created_at',{ascending:false}).limit(300),sb.from('public_profiles').select('id,username,verified').order('username')]);
-const songs=songsR.data||[],users=usersR.data||[],uname=id=>(users.find(u=>u.id==id)||{}).username||'?';
-const songsHTML=songs.length?songs.map(r=>`<div class="i"><span class="tx"><b>${E(r.title)}</b><small>@${E(uname(r.owner_id))}</small></span><button class="c sm" data-a="adminunpub" data-id="${r.id}">Remover</button></div>`).join(''):'<small>Nenhuma música publicada.</small>';
-const usersHTML=users.length?users.map(u=>`<div class="i"><span class="tx"><b>@${E(u.username)}${u.verified?' <span class="vb">'+I('check')+'</span>':''}</b></span><button class="c sm" data-a="adminverify" data-id="${u.id}">${u.verified?'Tirar selo':'Verificar'}</button></div>`).join(''):'<small>Ninguém ainda.</small>';
-dlg(`<h2>Painel admin</h2>${opt('adminpuball','Publicar todas as minhas músicas')}<h2>Músicas públicas (${songs.length})</h2>${songsHTML}<h2>Usuários (${users.length})</h2>${usersHTML}`)}
-catch(e){dlg('<h2>Painel admin</h2><p><small>Não foi possível carregar agora.</small></p>')}};
-A.adminunpub=async id=>{if(!window.aqIsAdmin)return;try{const r=await sb.from('public_songs').delete().eq('id',id).select('audio_path,cover_path');const x=r.data&&r.data[0];if(x)await sb.storage.from('public-audio').remove([x.audio_path,x.cover_path].filter(Boolean))}catch(e){}A.admin()};
-A.adminverify=async id=>{if(!window.aqIsAdmin)return;try{const cur=await sb.from('public_profiles').select('verified').eq('id',id).single();await sb.from('public_profiles').update({verified:!(cur.data&&cur.data.verified)}).eq('id',id)}catch(e){}A.admin()};
+const[songsR,usersR,lkR,foR]=await Promise.all([sb.from('public_songs').select('id,title,owner_id,cover_path,bonus_likes,created_at').order('created_at',{ascending:false}).limit(500),sb.from('public_profiles').select('id,username,name,photo,verified,bonus_followers').order('username'),sb.from('song_likes').select('song_id').limit(10000),sb.from('follows').select('followee_id').limit(10000)]);
+if(songsR.error)throw songsR.error;
+ADM.songs=songsR.data||[];ADM.users=usersR.data||[];ADM.lk=new Map();for(const r of(lkR.data||[]))ADM.lk.set(r.song_id,(ADM.lk.get(r.song_id)||0)+1);ADM.fo=new Map();for(const r of(foR.data||[]))ADM.fo.set(r.followee_id,(ADM.fo.get(r.followee_id)||0)+1);
+admPaint()}catch(e){m.innerHTML=admShell('<p class="ae">Não foi possível carregar agora.</p>')}};
+A.admaskrm=id=>{const r=ADM.songs.find(x=>x.id==id);dlg(`<h2>Remover do catálogo?</h2><p>${r?'“'+E(r.title)+'” ':'A música '}some da busca para todo mundo. Cópias salvas nas bibliotecas continuam.</p>${opt('adminunpub','Remover',id)}`)};
+A.adminunpub=async id=>{if(!window.aqIsAdmin)return;$('dlg').hidden=true;try{const r=await sb.from('public_songs').delete().eq('id',id).select('audio_path,cover_path');const x=r.data&&r.data[0];if(x)await sb.storage.from('public-audio').remove([x.audio_path,x.cover_path].filter(Boolean));ADM.songs=ADM.songs.filter(s=>s.id!=id);PUB=PUB.filter(s=>s.pid!=id)}catch(e){}admPaint()};
+A.adminverify=async id=>{if(!window.aqIsAdmin)return;const u=ADM.users.find(x=>x.id==id);if(!u)return;const v=!u.verified;u.verified=v;admPaint();try{const r=await sb.from('public_profiles').update({verified:v}).eq('id',id);if(r.error)throw r.error}catch(e){u.verified=!v;admPaint()}};
 A.askunpub=pid=>{const r=[...MYPUB.values()].find(x=>x.id==pid),s=PUB.find(x=>x.pid==pid)||S.find(x=>r&&x.key==r.song_key);dlg(`<h2>Despublicar?</h2><p>${s?'“'+E(s.t)+'” ':'A música '}sai do catálogo e ninguém mais encontra em Buscar. A cópia na sua biblioteca continua aqui.</p>${opt('unpub','Despublicar',pid)}`)};
 A.unpub=async pid=>{A.x();if(!navigator.onLine){msg='Sem internet. Despublique quando conectar.';return draw()}try{if(window.aqLoadSb)await aqLoadSb();const u=await me();if(!u)throw Error('login');
 const r=await sb.from('public_songs').delete().eq('id',pid).select('audio_path,cover_path');if(r.error)throw r.error;const x=r.data&&r.data[0];if(x)await sb.storage.from('public-audio').remove([x.audio_path,x.cover_path].filter(Boolean));
@@ -514,17 +588,27 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState=='
 (async()=>{for(let i=0;i<40;i++){if(LS('aq_in')=='1'&&window.sb&&window.aqReady)return sync();if(LS('aq_in')=='guest')return;await wait(500)}if(LS('aq_in')=='1'&&navigator.onLine)loadSb().then(()=>kick(500))})();
 })();
 
-/* Botão voltar do celular: fecha menu, player ou subpágina, depois volta ao Início; só sai do app se já estiver no Início. */
-(()=>{const arm=()=>{try{history.pushState({aq:1},'')}catch(e){}};try{history.replaceState({aq:0},'')}catch(e){}arm();
-addEventListener('popstate',()=>{const d=$('dlg'),f=$('full'),it=document.getElementById('intro');
-if(it&&!it.classList.contains('o')){arm();return}
-if(d&&!d.hidden){d.hidden=true;arm();return}
-if(f&&!f.hidden){f.hidden=true;arm();return}
-if(grp){grp=null;draw();arm();return}
-if(pl){pl=null;draw();arm();return}
-if(vw){vw='';draw();arm();return}
-if(tab!='Início'){tab='Início';q='';draw();scrollTo(0,0);arm();return}
-history.back()})})();
+/* Botão voltar do celular: cada tela/aba aberta pelo usuário vira um passo no histórico; voltar retorna exatamente à tela anterior. Só sai do app no Início sem nada aberto. */
+(()=>{const OV=['full','pp','adm','dlg'],js=JSON.stringify;let busy=false,lock=false,tmr;
+const snap=()=>({tab,vw,pl,grp,o:OV.filter(id=>{const e=$(id);return e&&!e.hidden})});
+const act=()=>{const u=navigator.userActivation;return!u||u.isActive};
+const rec=()=>{if(lock||busy)return;const s=snap(),st=history.state&&history.state.aq&&history.state.s?history.state:null;if(!st){try{history.replaceState({aq:1,s,prev:null},'')}catch(e){}return}
+if(js(st.s)==js(s))return;
+if(st.prev&&js(st.prev)==js(s)){busy=true;history.back();setTimeout(()=>{busy=false},600);return}
+try{if(st.s.o.includes('dlg')&&!s.o.includes('dlg'))history.replaceState({aq:1,s,prev:st.prev},'');else if(act())history.pushState({aq:1,s,prev:st.s},'');else history.replaceState({aq:1,s,prev:st.prev},'')}catch(e){}};
+const qn=()=>{clearTimeout(tmr);tmr=setTimeout(rec,30)};window.aqNav=qn;
+const _d=draw;draw=function(){const r=_d.apply(this,arguments);qn();return r};
+const mo=new MutationObserver(qn);for(const id of OV){const e=$(id);if(e)mo.observe(e,{attributes:true,attributeFilter:['hidden']})}
+document.addEventListener('click',qn);
+try{history.replaceState({aq:1,s:snap(),prev:null},'')}catch(e){}
+addEventListener('popstate',ev=>{const it=document.getElementById('intro');busy=false;
+const st=ev.state&&ev.state.aq&&ev.state.s?ev.state:{s:{tab:'Início',vw:'',pl:null,grp:null,o:[]},prev:null},t=st.s,before=js(snap());
+lock=true;try{for(const id of OV){const e=$(id);if(e&&!e.hidden&&!t.o.includes(id))e.hidden=true}
+if(tab!=t.tab||vw!=t.vw||pl!=t.pl||grp!=t.grp){const tc=tab!=t.tab;tab=t.tab;vw=t.vw;pl=t.pl;grp=t.grp;_d();if(tc)scrollTo(0,0)}}catch(e){}
+lock=false;const now=snap();
+try{if(js(now)!=js(t))history.replaceState({aq:1,s:now,prev:st.prev},'')}catch(e){}
+if(js(now)==before&&st.prev&&!(it&&!it.classList.contains('o')))history.back()});
+})();
 </script>
 <script>setTimeout(async()=>{try{if(aqLS('aq_in')!='1'||!navigator.onLine)return;if(window.aqLoadSb)await aqLoadSb();const u=await me();if(u){await myPub(u);await loadMyStats();draw()}}catch(e){}},1800)</script>
 </body></html>
