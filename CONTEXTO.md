@@ -94,3 +94,8 @@ Arquivos feitos fora deste repositório podem vir com a logo/abertura antiga e n
 - Cada conta tem seu próprio banco local (IndexedDB). A biblioteca antiga ("acervo") fica com a conta verificada/principal; outras contas usam "acervo_<id>" e "Continuar sem conta" usa "acervo_guest". Ao entrar numa conta o app recarrega para abrir só os dados dela.
 - Conta nova: depois do login aparece "Bem-vindo ao Audiqzi" com as 2 fotos prontas (sem galeria), @ e nome. A galeria só aparece depois, no Perfil.
 - Selo verificado: sempre azul fixo (#1d9bf0), não muda com as cores do tema. 11px nas músicas, 22px no Perfil.
+
+## Atualização 19/12/2026
+- Músicas publicadas por você são reconhecidas pela chave do arquivo e também pelo título (função `mineS`), então sempre mostram seu @ e o selo, mesmo se o arquivo for readicionado. A lista é salva no aparelho logo após publicar (`aq_myk_<conta>`).
+- Limpeza feita no Supabase: removidas as cópias de músicas/playlists das contas @juh e @cazin (perfis, foto, banner e os 7k da @juh mantidos). @japaqzi e o catálogo público não foram alterados.
+- Cache do service worker: `audiqzi-v9`.
