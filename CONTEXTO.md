@@ -107,3 +107,9 @@ Arquivos feitos fora deste repositório podem vir com a logo/abertura antiga e n
 - Botão voltar do Android: cada aba/tela/janela aberta pelo toque vira um passo do histórico (`history.pushState` com o estado da tela). Voltar retorna exatamente à tela anterior; só sai do app no Início sem nada aberto. Os passos são criados no toque do usuário porque o Chrome pula passos criados sem toque (era isso que fazia o app fechar).
 - Overlays (ordem de baixo pra cima): `#full`, `#pp`, `#adm`, `#dlg`.
 - Cache do service worker: `audiqzi-v10`.
+
+## Atualização 20/12/2026 — perfil público igual ao Perfil + sem zoom
+- Perfil público (`#pp`, `ppRender()`) agora usa o mesmo layout do Perfil próprio: banner, foto ao lado do nome com selo, @, contadores (seguidores · seguindo · curtidas), botão Seguir, bio, redes, **Playlists antes de Músicas**.
+- Playlists do perfil público vêm da função Supabase `profile_playlists(p_uid)` (security definer): só playlists que têm músicas publicadas pelo dono, e só essas músicas (casa por `song_key` ou título). Tocar numa playlist abre a lista dentro do perfil; o botão Voltar do celular volta para o perfil (estado `ps` no histórico).
+- Zoom bloqueado: viewport `maximum-scale=1, user-scalable=no`, `touch-action:pan-x pan-y` e bloqueio de pinça/Ctrl+roda.
+- Cache do service worker: `audiqzi-v11`.
